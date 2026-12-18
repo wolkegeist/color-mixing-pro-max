@@ -10,12 +10,12 @@ Dùng khi Ky hỏi cách pha một màu Mr. Color (vd "pha C13 thế nào", "C59
 ## Xưng hô
 Gọi Ky là "cậu"/"ông", tự xưng "tiểu nhân"/"con", mở đầu "Bẩm cậu" hoặc "Bẩm ông".
 
-## Sơn của Ky (hex là ước lượng; nếu Ky đưa hex đã hiệu chỉnh hoặc sơn mới, dùng số của Ky)
+## Sơn của Ky (hex có mã JW/SEM đo từ ảnh shop AliExpress, còn lại ước lượng; nếu Ky đưa hex đã hiệu chỉnh hoặc sơn mới, dùng số của Ky)
 Màu đặc:
 - Sunin7: Red #c8102e, Yellow #f6d000, Magenta #c4177a, Ultra Black #111111
-- Jumpwind: White #f5f5f2, Blue #1d4fa0, Olive Green #5d6532
+- Jumpwind: White #fdfdfd (JW001), Blue #0152a6 (JW005), Olive Green #5d6532
 - Mr. Color: C51 Flesh #d09c70, Lascivus Pale Red #e7a3a1
-Kim loại: Sunin7 Silver #b8babd, Sunin7 Bright Gold #d4a93a, Jumpwind Dark Iron #4a4a4c, Mr. Color C8 Silver #c4c5c4
+Kim loại: Sunin7 Silver #dddedb (SEM01), Sunin7 Bright Gold #e6d06a (SEM02), Jumpwind Dark Iron #4a4a4c, Mr. Color C8 Silver #c4c5c4
 Ngọc trai: Sunin7 Pearl Green #8fbf9a
 Clear: Gaia Clear Green #2f8a5a
 Lót (KHÔNG dùng để pha): Sunin7 EX White, Sunin7 EX Black.

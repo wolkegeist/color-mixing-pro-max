@@ -9,11 +9,11 @@ const DEFAULT_PAINTS = [
   { id: 's7-yellow', brand: 'Sunin7', name: 'Yellow', hex: '#f6d000', strength: 1, on: true },
   { id: 's7-magenta', brand: 'Sunin7', name: 'Magenta', hex: '#c4177a', strength: 1, on: true },
   { id: 's7-black', brand: 'Sunin7', name: 'Ultra Black', hex: '#111111', strength: 1, on: true },
-  { id: 'jw-white', brand: 'Jumpwind', name: 'White', hex: '#f5f5f2', strength: 1, on: true },
-  { id: 'jw-blue', brand: 'Jumpwind', name: 'Blue', hex: '#1d4fa0', strength: 1, on: true },
+  { id: 'jw-white', brand: 'Jumpwind', name: 'White', hex: '#fdfdfd', strength: 1, on: true },
+  { id: 'jw-blue', brand: 'Jumpwind', name: 'Blue', hex: '#0152a6', strength: 1, on: true },
   { id: 'jw-olive', brand: 'Jumpwind', name: 'Olive Green', hex: '#5d6532', strength: 1, on: true },
-  { id: 's7-silver', brand: 'Sunin7', name: 'Silver', hex: '#b8babd', strength: 1, on: true, kind: 'metal' },
-  { id: 's7-bgold', brand: 'Sunin7', name: 'Bright Gold', hex: '#d4a93a', strength: 1, on: true, kind: 'metal' },
+  { id: 's7-silver', brand: 'Sunin7', name: 'Silver', hex: '#dddedb', strength: 1, on: true, kind: 'metal' },
+  { id: 's7-bgold', brand: 'Sunin7', name: 'Bright Gold', hex: '#e6d06a', strength: 1, on: true, kind: 'metal' },
   { id: 's7-pgreen', brand: 'Sunin7', name: 'Pearl Green', hex: '#8fbf9a', strength: 1, on: true, kind: 'pearl' },
   { id: 'jw-diron', brand: 'Jumpwind', name: 'Dark Iron', hex: '#4a4a4c', strength: 1, on: true, kind: 'metal' },
   { id: 'mc-c8', brand: 'Mr. Color', name: 'C8 Silver', hex: '#c4c5c4', strength: 1, on: true, kind: 'metal' },
@@ -26,13 +26,19 @@ const kindOf = p => p.kind || 'solid';
 // Solid targets mix from solid paints only; effect targets (metal, pearl, clear, fluo) may use every paint.
 const usable = (p, t) => t.k === 'solid' || t.k === 'base' ? kindOf(p) === 'solid' : true;
 
-let state = { defaultsVer: 2, paints: DEFAULT_PAINTS.map(p => ({ ...p })), target: 'C13', custom: null, maxN: 3, drops: 40, ml: 10, q: '', series: 'all' };
+let state = { defaultsVer: 3, paints: DEFAULT_PAINTS.map(p => ({ ...p })), target: 'C13', custom: null, maxN: 3, drops: 40, ml: 10, q: '', series: 'all' };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.paints)) state = { ...state, ...s }; } catch (e) {}
 // Add default paints introduced after a visitor saved their list (by id, once).
 if ((state.defaultsVer || 1) < 2) {
   const have = new Set(state.paints.map(p => p.id));
   for (const p of DEFAULT_PAINTS) if (!have.has(p.id) && p.kind !== undefined) state.paints.push({ ...p });
   state.defaultsVer = 2;
+}
+// v3: hexes measured from shop swatches; update only paints still on the old guessed hex.
+if (state.defaultsVer < 3) {
+  const OLD = { 'jw-white': '#f5f5f2', 'jw-blue': '#1d4fa0', 's7-silver': '#b8babd', 's7-bgold': '#d4a93a' };
+  for (const p of state.paints) if (OLD[p.id] && p.hex.toLowerCase() === OLD[p.id]) p.hex = DEFAULT_PAINTS.find(d => d.id === p.id).hex;
+  state.defaultsVer = 3;
 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
@@ -201,6 +207,34 @@ for (const id of ['maxN', 'drops', 'ml']) $(id).addEventListener('change', e => 
   const v = +e.target.value; if (!(v > 0)) return;
   state[id] = v; save(); compute();
 });
+
+// Pick a paint's colour from a photo or screenshot: tap a point, 9x9 average.
+{
+  const cv = $('pickCv'), g = cv.getContext('2d', { willReadFrequently: true });
+  let picked = null;
+  const fillSel = () => { $('pickFor').innerHTML = state.paints.map((p, i) => `<option value="${i}">${esc(pname(p))}</option>`).join(''); };
+  $('pickFor').addEventListener('focus', fillSel); fillSel();
+  $('pickFile').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = await createImageBitmap(f);
+    const s = Math.min(1, 1200 / Math.max(img.width, img.height));
+    cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+    g.drawImage(img, 0, 0, cv.width, cv.height); cv.hidden = false;
+    $('pickMsg').textContent = 'Chạm vào chỗ màu sơn đều nhất (tránh chỗ bóng loá và chỗ tối).';
+  });
+  cv.addEventListener('click', e => {
+    const r = cv.getBoundingClientRect(), x = Math.round((e.clientX - r.left) * cv.width / r.width), y = Math.round((e.clientY - r.top) * cv.height / r.height);
+    const d = g.getImageData(Math.max(0, x - 4), Math.max(0, y - 4), 9, 9).data;
+    let s = [0, 0, 0], n = 0;
+    for (let i = 0; i < d.length; i += 4) { s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; n++; }
+    picked = Mixer.rgbToHex(s.map(v => v / n / 255));
+    $('pickSw').style.background = picked; $('pickHex').textContent = picked.toUpperCase(); $('pickApply').disabled = false;
+  });
+  $('pickApply').addEventListener('click', () => {
+    if (!picked) return; const p = state.paints[+$('pickFor').value]; if (!p) return;
+    p.hex = picked; save(); renderPaints(); compute(); $('pickMsg').textContent = `Đã gán ${picked.toUpperCase()} cho ${pname(p)}.`;
+  });
+}
 
 function start(d) {
   if (d && d.paints) state = { ...state, ...d };

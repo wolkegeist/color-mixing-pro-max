@@ -134,7 +134,19 @@ a{color:var(--acc)}
         <button class="pri" id="add">Thêm sơn</button>
         <button id="reset">Khôi phục danh sách gốc</button>
       </div>
-      <p class="tag" style="margin-top:10px">Mã màu Lascivus Pale Red, Gaia Clear Green và các màu kim loại, ngọc trai là ước lượng.</p>
+      <p class="tag" style="margin-top:10px">Đã đo từ ảnh shop: Jumpwind White (JW001), Blue (JW005), Sunin7 Silver (SEM01), Bright Gold (SEM02 Shine Gold). Các lọ còn lại là ước lượng.</p>
+      <h3 style="font-size:16px;margin-top:18px">Lấy màu từ ảnh</h3>
+      <p class="tag">Chọn ảnh mẫu phun thử của cậu, hoặc ảnh chụp màn hình từ Taobao, AliExpress, rồi chạm vào chỗ có màu sơn.</p>
+      <div class="row">
+        <div><label for="pickFor">Gán cho lọ</label><select id="pickFor"></select></div>
+        <div><label for="pickFile">Ảnh</label><input id="pickFile" type="file" accept="image/*"></div>
+      </div>
+      <canvas id="pickCv" hidden style="width:100%;margin-top:10px;border-radius:10px;cursor:crosshair;touch-action:manipulation"></canvas>
+      <div class="row" style="align-items:center;margin-top:8px">
+        <i class="chip" id="pickSw" style="width:44px;height:44px;background:transparent"></i><b id="pickHex">Chưa chọn</b>
+        <button id="pickApply" class="pri" disabled>Gán màu này</button>
+      </div>
+      <p class="tag" id="pickMsg"></p>
       <h3 style="font-size:16px;margin-top:16px">Lót (không dùng để pha)</h3>
       <ul><li>Sunin7 EX White primer</li><li>Sunin7 EX Black primer</li></ul>
     </section>
