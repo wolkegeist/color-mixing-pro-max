@@ -54,6 +54,15 @@ for o in out:
         o['h']=pv; o['src']='pv'
 import collections
 print(len(out), collections.Counter(o['src'] for o in out), collections.Counter(o['k'] for o in out))
+# Aqueous Hobby Color (H) for Gunpla guides: hex from misturador; C equivalents from mech9 conversion table.
+H2C={}
+for pair in open('mech9_c_to_h.txt').read().split():
+    c,*hs=pair.split(':')
+    for h in hs: H2C.setdefault(h,[]).append(c)
+HB=json.load(open('davidbuzatto_misturador-tintas.json'))
+H=[{'c':x['code'],'en':x['name'].title(),'h':x['hex'].lower(),'f':x['finish'],'eq':H2C.get(x['code'],[])} for x in HB if x['line']=='Aqueous Hobby Color']
+print('H',len(H),'with eq',sum(1 for x in H if x['eq']))
 hdr='// Mr. Color catalog. Codes/names: mech9.com. Hex: paint-vault.com measured values first (src pv), else community datasets samec / misturador-tintas; h2 = the other source; src est = estimated.\n'
 body='window.MR_COLORS='+json.dumps(out,ensure_ascii=False,separators=(',',':')).replace('},{','},\n{')+';\n'
+body+='window.H_COLORS='+json.dumps(H,ensure_ascii=False,separators=(',',':')).replace('},{','},\n{')+';\n'
 open('../data.js','w',encoding='utf8').write(hdr+body+'window.SPEC_T='+json.dumps(np.round(Tm,6).tolist())+';\n')

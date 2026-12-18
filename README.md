@@ -5,6 +5,7 @@ Static web tool (all owned paints pre-thinned 1:2, airbrush 0.3/0.5 at 20 PSI) (
 - Catalog: 297 colors. Codes and EN/JP names from mech9.com "Mr. Color Paints Color Chart"; GX, Super Metallic 2, Revival, Velvet, Ultra Metallic added from the misturador-tintas dataset.
 - Hex values: paint-vault.com measured values first (Gaianotes → Mr. Hobby chart, `scripts/paintvault.txt`), then samec `data/pack_mr_color.json` first, then misturador-tintas `dados/mrcolor-cores.json`; 39 codes with no source are estimated (`src: "est"`), SC01–SC19 reuse C601–C609.
 - Mixing: sRGB → 36-band reflectance (Burns LHTSS), single-constant Kubelka-Munk mixing weighted by volume × tinting strength, CIEDE2000 against the target. Searches every subset of 1..N owned paints, then rounds to whole parts.
+- Gunpla guide input: any number of `code %` rows (H, C, GX…). H codes convert to C via mech9's conversion table (`scripts/mech9_c_to_h.txt`), else nearest C by ΔE; H hexes from misturador-tintas.
 - CLI: `node cli.js C59 3 [paints.json]`.
 - Deploy: push the folder to GitHub and enable Pages; it runs as plain files.
 

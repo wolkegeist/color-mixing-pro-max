@@ -54,7 +54,40 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 
 const KIND = { metal: 'kim loại', pearl: 'ngọc trai', clear: 'trong suốt', fluo: 'huỳnh quang', base: 'phụ gia mờ' };
 
+const HC = window.H_COLORS || [];
+const findC = code => COLORS.find(c => c.c.toUpperCase() === code);
+// "H1 50% + H3 30% + H24 20%", "C1:70 C3:30", "H1 2 H3 1" → [{code, part}]
+function parseRecipe(raw) {
+  const items = [...raw.toUpperCase().matchAll(/\b([A-Z]{1,4}\d{1,4})\b\s*[:x×*=]?\s*(\d+(?:[.,]\d+)?)?\s*%?/g)].map(m => ({ code: m[1], part: m[2] ? parseFloat(m[2].replace(',', '.')) : 1 }));
+  return items.length ? items : null;
+}
+// Resolve a code to a Mr. Color (C) entry; H codes go through mech9's table, else the nearest C by ΔE.
+function toC(code) {
+  const c = findC(code);
+  if (c) return { from: code, c, how: '' };
+  const h = HC.find(x => x.c === code);
+  if (!h) return null;
+  const eq = h.eq.map(findC).filter(Boolean);
+  if (eq.length) return { from: code, h, c: eq[0], how: 'mech9', dE: Mixer.dE00(Mixer.hexToLab(h.h), Mixer.hexToLab(eq[0].h)) };
+  const hl = Mixer.hexToLab(h.h);
+  let best = null;
+  for (const x of COLORS) { if (!/^C\d/.test(x.c) || x.k !== 'solid') continue; const d = Mixer.dE00(hl, Mixer.hexToLab(x.h)); if (!best || d < best.dE) best = { c: x, dE: d }; }
+  return { from: code, h, c: best.c, how: 'gần nhất', dE: best.dE };
+}
+function guideTarget(raw) {
+  const items = parseRecipe(raw); if (!items) return null;
+  const rows = items.map(it => ({ ...it, r: toC(it.code) }));
+  const bad = rows.filter(x => !x.r).map(x => x.code);
+  if (bad.length) return { error: 'Không tìm thấy mã: ' + bad.join(', ') };
+  const tot = rows.reduce((s, x) => s + x.part, 0);
+  const hex = rows.length === 1 ? rows[0].r.c.h : Mixer.mixHex(rows.map(x => ({ hex: x.r.c.h })), rows.map(x => x.part));
+  const kinds = rows.map(x => x.r.c.k);
+  const k = kinds.includes('metal') ? 'metal' : kinds.includes('pearl') ? 'pearl' : kinds.every(x => x === 'clear') ? 'clear' : 'solid';
+  return { c: 'Công thức', en: rows.map(x => `${x.r.c.c} ${Math.round(x.part / tot * 100)}%`).join(' + '), jp: '', h: hex, k, src: 'mix', rows, tot };
+}
+
 function target() {
+  if (state.recipe) { const g = guideTarget(state.recipe); if (g && !g.error) return g; }
   if (state.custom) return { c: state.custom.toUpperCase(), en: 'Màu cậu nhập', jp: '', h: state.custom, k: 'solid', src: 'user' };
   return COLORS.find(c => c.c === state.target) || COLORS[0];
 }
@@ -127,8 +160,9 @@ function compute() {
   const t = target();
   $('swT').style.background = t.h; $('swT').style.color = textOn(t.h);
   $('tCode').textContent = t.c + (t.src === 'est' ? ' ≈' : '');
-  const SRC = { pv: 'paint-vault', samec: 'samec', buzatto: 'misturador', alias: 'theo mã tương đương', est: 'ước lượng', user: 'cậu nhập' };
+  const SRC = { mix: 'trộn theo công thức', pv: 'paint-vault', samec: 'samec', buzatto: 'misturador', alias: 'theo mã tương đương', est: 'ước lượng', user: 'cậu nhập' };
   $('tName').textContent = [t.en, t.jp].filter(Boolean).join(' · ') + ` · ${t.h.toUpperCase()} (${SRC[t.src] || t.src})` + (t.h2 ? ` · ${SRC[t.src2]} ${t.h2.toUpperCase()}, lệch ΔE ${Mixer.dE00(Mixer.hexToLab(t.h), Mixer.hexToLab(t.h2)).toFixed(1)}` : '');
+  $('guide').innerHTML = t.rows ? `<table><thead><tr><th>Hướng dẫn</th><th>%</th><th>Đổi sang Mr. Color</th><th>Lệch</th></tr></thead><tbody>${t.rows.map(x => `<tr><td>${x.r.h ? `<i class="chip" style="background:${esc(x.r.h.h)}"></i> ${esc(x.code)} ${esc(x.r.h.en)}` : esc(x.code)}</td><td>${(x.part / t.tot * 100).toFixed(0)}</td><td><i class="chip" style="background:${esc(x.r.c.h)}"></i> ${esc(x.r.c.c)} ${esc(x.r.c.en)}${x.r.how ? ` <span class="tag">(${esc(x.r.how)})</span>` : ''}</td><td>${x.r.dE != null ? 'ΔE ' + x.r.dE.toFixed(1) : '—'}</td></tr>`).join('')}</tbody></table><p class="tag">Màu đích là hỗn hợp của các màu Mr. Color trên theo đúng tỷ lệ hướng dẫn. Bên dưới là cách pha lại bằng sơn cậu có.</p>` : '';
   const w = [];
   const hasFx = state.paints.some(p => p.on && kindOf(p) === t.k);
   if (KIND[t.k] && hasFx) w.push(`Màu đích là sơn ${KIND[t.k]}. Mỗi công thức luôn có ít nhất một lọ ${KIND[t.k]} của cậu làm nền. Độ lệch chỉ tính theo màu, không tính độ ánh.`);
@@ -209,7 +243,7 @@ $('reset').addEventListener('click', () => {
 });
 $('cat').addEventListener('click', e => {
   const b = e.target.closest('button[data-c]'); if (!b) return;
-  state.target = b.dataset.c; state.custom = null; save(); renderCatalog(); compute();
+  state.target = b.dataset.c; state.custom = null; state.recipe = null; $('tIn').value = b.dataset.c; save(); renderCatalog(); compute();
   if (innerWidth < 860) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 $('filters').addEventListener('click', e => {
@@ -220,6 +254,13 @@ $('q').addEventListener('input', e => { state.q = e.target.value; renderCatalog(
 const normHex = v => { v = v.trim().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v.slice(1).split('').map(c => c + c).join(''); return /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : null; };
 function applyTarget() {
   const raw = $('tIn').value.trim(); if (!raw) return;
+  const items = parseRecipe(raw);
+  if (items && (items.length > 1 || /%|:|\d\s*$/.test(raw.replace(/^[A-Z]{1,4}\d{1,4}$/i, '')) || /^H\d/i.test(raw))) {
+    const g = guideTarget(raw);
+    if (g.error) { $('tMsg').textContent = g.error; return; }
+    state.recipe = raw; state.custom = null; $('tMsg').textContent = ''; loadG(raw); save(); renderCatalog(); compute(); return;
+  }
+  state.recipe = null;
   const code = raw.toUpperCase().replace(/[\s-]/g, '');
   const hit = COLORS.find(c => c.c.toUpperCase() === code) || COLORS.find(c => c.c.toUpperCase() === 'C' + code);
   if (hit) { state.target = hit.c; state.custom = null; $('tMsg').textContent = ''; }
@@ -233,10 +274,30 @@ for (const id of ['maxN', 'drops', 'ml']) $(id).addEventListener('change', e => 
   state[id] = v; save(); compute();
 });
 
+// Guide builder: any number of rows, code + percent.
+let gRows = [{ code: '', pct: '' }, { code: '', pct: '' }];
+function renderG() {
+  $('gRows').innerHTML = gRows.map((r, i) => `<div class="grow" data-i="${i}"><input type="text" value="${esc(r.code)}" data-g="code" placeholder="Mã, vd H1" aria-label="Mã màu ${i + 1}" autocomplete="off" spellcheck="false"><input type="number" min="0" step="any" value="${esc(r.pct)}" data-g="pct" placeholder="%" aria-label="Phần trăm màu ${i + 1}" inputmode="decimal"><button data-del="${i}" aria-label="Bỏ dòng ${i + 1}">×</button></div>`).join('');
+}
+$('gRows').addEventListener('input', e => { const row = e.target.closest('.grow'); if (row) gRows[+row.dataset.i][e.target.dataset.g] = e.target.value; });
+$('gRows').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; gRows.splice(+b.dataset.del, 1); if (!gRows.length) gRows.push({ code: '', pct: '' }); renderG(); });
+$('gAdd').addEventListener('click', () => { gRows.push({ code: '', pct: '' }); renderG(); $('gRows').lastElementChild.querySelector('input').focus(); });
+$('gGo').addEventListener('click', () => {
+  const rows = gRows.filter(r => r.code.trim());
+  if (!rows.length) { $('gMsg').textContent = 'Cậu nhập ít nhất một mã màu.'; return; }
+  const raw = rows.map(r => `${r.code.trim().toUpperCase()} ${+r.pct > 0 ? +r.pct : 1}%`).join(' + ');
+  const g = guideTarget(raw);
+  if (g.error) { $('gMsg').textContent = g.error; return; }
+  $('gMsg').textContent = ''; state.recipe = raw; state.custom = null; $('tIn').value = raw; save(); renderCatalog(); compute();
+  if (innerWidth < 860) scrollTo({ top: 0, behavior: 'auto' });
+});
+function loadG(raw) { const it = parseRecipe(raw || ''); if (it) gRows = it.map(x => ({ code: x.code, pct: String(x.part) })); renderG(); }
+
 function start(d) {
   if (d && d.paints) state = { ...state, ...d };
   $('q').value = state.q; $('maxN').value = state.maxN; $('drops').value = state.drops; $('ml').value = state.ml;
-  $('tIn').value = state.custom || state.target;
+  $('tIn').value = state.recipe || state.custom || state.target;
+  loadG(state.recipe);
   renderFilters(); renderCatalog(); renderPaints(); compute();
 }
 window.claude?.hot?.snapshot?.(() => state);

@@ -5,7 +5,7 @@ description: Tính công thức pha màu Mr. Color (mã C, GX, SM…) từ các 
 
 # Pha màu Mr. Color
 
-Dùng khi Ky hỏi cách pha một màu Mr. Color (vd "pha C13 thế nào", "C59 từ sơn ta có") hoặc một mã hex bằng sơn đang có.
+Dùng khi Ky hỏi cách pha một màu Mr. Color (vd "pha C13 thế nào", "C59 từ sơn ta có"), một mã hex, hoặc một công thức hướng dẫn Gunpla dạng mã + % (vd từ mech9: "H1 50% + H3 30% + H24 20%") bằng sơn đang có.
 
 ## Xưng hô
 Gọi Ky là "cậu"/"ông", tự xưng "tiểu nhân"/"con", mở đầu "Bẩm cậu" hoặc "Bẩm ông".
@@ -27,6 +27,12 @@ Mọi lọ đã pha sẵn với thinner tỷ lệ 1:2. Không đưa lời khuyê
 2. Không có: gửi Ky link công cụ https://claude.ai/artifact/BWFDHKGZhXMB5EzQ1WaZzi.
 3. Mã màu Mr. Color: ưu tiên số đo paint-vault.com (https://www.paint-vault.com/conversion/gaianotes-to-mr-hobby), sau đó bộ dữ liệu samec/misturador; khi có hai nguồn thì nêu cả hai và độ lệch.
 4. Quy tắc: màu đích đặc chỉ pha từ sơn đặc; màu đích kim loại, ngọc trai, clear phải có ít nhất một lọ cùng loại. Mô hình phổ 36 dải (Burns LHTSS) + Kubelka-Munk, độ lệch CIEDE2000.
+
+## Công thức hướng dẫn Gunpla (mã + %)
+- Không giới hạn số màu trong công thức.
+- Mã H (Aqueous Hobby Color) đổi sang mã C theo bảng quy đổi mech9 (https://www.mech9.com/p/mr-color-paint-conversion-table.html), ví dụ H24 → C58, H12 → C33, H59 → C15. H không có trong bảng thì lấy C gần nhất theo ΔE.
+- Màu đích = hỗn hợp Kubelka-Munk của các màu C theo đúng %; sau đó tìm công thức từ sơn của Ky như bình thường.
+- Trả lời kèm bảng: mã hướng dẫn → mã C, % và ΔE giữa H và C.
 
 ## Trả lời
 - Công thức tốt nhất trước: từng lọ với phần, giọt (mặc định tổng 40) và ml (mặc định tổng 10).

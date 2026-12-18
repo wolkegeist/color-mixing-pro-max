@@ -63,6 +63,8 @@ th{font-weight:500;color:var(--mute);font-size:14px}
 .paint input[type=color]{width:44px;padding:2px}
 .paint button{padding:0;min-width:44px;font-size:18px}
 .paint.off input[type=text]{opacity:.45;text-decoration:line-through}
+#guide:empty{display:none}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:6px;margin-top:6px}.grow button{padding:0}
 .jump{display:none}
 .paint>:nth-child(1){grid-area:c}.paint>:nth-child(2){grid-area:x}.paint>:nth-child(3){grid-area:b}.paint>:nth-child(4){grid-area:n}.paint>:nth-child(5){grid-area:k}.paint>:nth-child(6){grid-area:s;width:auto}.paint{grid-template-areas:"c x x b n n" "k k s s t d";grid-template-columns:44px repeat(4,minmax(0,1fr)) 44px}.paint>:nth-child(7){grid-area:t}.paint>:nth-child(8){grid-area:d}
 .st{display:flex;align-items:center;gap:8px;margin:0;color:var(--mute);font-size:14px}.st span{display:none;flex:none}
@@ -95,6 +97,7 @@ a{color:var(--acc)}
       <div class="sw" id="swM"><span>Màu pha được</span><b id="mHex">—</b><span id="mName"></span></div>
     </div>
     <div class="meter"><strong id="dE">–</strong><em id="verdict"></em><span class="tag">ΔE2000 so với màu đích</span></div>
+    <div id="guide" class="card" style="margin-top:12px;padding:10px 14px"></div>
     <a class="jump" href="#catalog">Đổi màu đích ↓</a>
     <div id="warn"></div>
 
@@ -119,8 +122,13 @@ a{color:var(--acc)}
       <h2>Danh mục Mr. Color</h2>
       <div class="row">
         <div style="flex:3 1 200px"><label for="q">Lọc danh mục</label><input id="q" type="search" placeholder="gray, RLM, FS, グレー…" autocomplete="off"></div>
-        <div style="flex:2 1 200px"><label for="tIn">Màu đích: mã hoặc hex</label><div class="row" style="flex-wrap:nowrap"><input id="tIn" type="text" placeholder="C13, GX5 hoặc #586569" autocomplete="off" spellcheck="false"><button id="tGo" class="pri">Pha</button></div><p class="tag" id="tMsg" style="margin:4px 0 0"></p></div>
+        <div style="flex:2 1 200px"><label for="tIn">Màu đích: mã, hex hoặc công thức %</label><div class="row" style="flex-wrap:nowrap"><input id="tIn" type="text" placeholder="C13 · #586569 · H1 50% + H3 30% + H24 20%" autocomplete="off" spellcheck="false"><button id="tGo" class="pri">Pha</button></div><p class="tag" id="tMsg" style="margin:4px 0 0"></p></div>
       </div>
+      <h3 style="font-size:16px;margin:14px 0 4px">Công thức theo hướng dẫn (mã + %)</h3>
+      <p class="tag">Nhập từng màu trong hướng dẫn Gunpla, nhận cả mã H, C, GX. Mã H tự đổi sang màu C.</p>
+      <div id="gRows"></div>
+      <div class="row" style="margin-top:8px"><button id="gAdd" aria-label="Thêm màu vào công thức">+ Thêm màu</button><button id="gGo" class="pri">Pha theo công thức</button></div>
+      <p class="tag" id="gMsg"></p>
       <div class="filters" id="filters" role="group" aria-label="Lọc theo dòng"></div>
       <div class="cat" id="cat"></div>
       <p class="tag" style="margin-top:8px">Mã có dấu ≈ là màu hiển thị ước lượng. Màu kim loại, ngọc trai, trong suốt, huỳnh quang chỉ pha gần đúng về sắc độ.</p>
