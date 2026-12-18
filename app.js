@@ -203,7 +203,33 @@ function renderCatalog() {
   $('stat').textContent = `${COLORS.length} màu Mr. Color · ${state.paints.filter(p => p.on).length} lọ sơn đang bật`;
 }
 
+function renderRack() {
+  $('rack').innerHTML = state.paints.map((p, i) => `<button class="btl${p.on ? '' : ' off'}" data-r="${i}" title="${esc(pname(p))} ${esc(p.hex.toUpperCase())}"><i></i><b style="background:${esc(p.hex)}"></b><span>${esc(p.name)}</span></button>`).join('') || '<p class="tag">Giá trống.</p>';
+}
+const LIB = () => [...COLORS.map(c => ({ code: c.c, brand: 'Mr. Color', en: c.en, hex: c.h, kind: ['metal', 'pearl', 'clear'].includes(c.k) ? c.k : 'solid' })),
+  ...(window.H_COLORS || []).map(h => ({ code: h.c, brand: 'Mr. Hobby Aqueous', en: h.en, hex: h.h, kind: /metal|silver|gold|copper|iron|steel/i.test(h.en) ? 'metal' : /clear/i.test(h.en) ? 'clear' : 'solid' }))];
+function renderRackRes() {
+  const q = $('rackQ').value.trim().toLowerCase();
+  if (!q) { $('rackRes').innerHTML = ''; return; }
+  const have = new Set(state.paints.map(p => p.id));
+  const list = LIB().filter(x => (x.code + ' ' + x.en).toLowerCase().includes(q)).slice(0, 40);
+  $('rackRes').innerHTML = list.map(x => { const id = 'lib-' + x.code; return `<div><i class="chip" style="background:${esc(x.hex)}"></i><span><b>${esc(x.code)}</b> ${esc(x.en)} <span class="tag">${esc(x.brand)}</span></span><button data-add="${esc(x.code)}" ${have.has(id) ? 'disabled' : ''}>${have.has(id) ? 'Đã có' : 'Nạp'}</button></div>`; }).join('') || '<p class="tag">Không có màu khớp.</p>';
+}
+$('rackQ').addEventListener('input', renderRackRes);
+$('rackRes').addEventListener('click', e => {
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  const x = LIB().find(v => v.code === b.dataset.add); if (!x) return;
+  state.paints.push({ id: 'lib-' + x.code, brand: x.brand, name: `${x.code} ${x.en}`, hex: x.hex, strength: 1, on: true, kind: x.kind });
+  save(); renderPaints(); renderRackRes(); renderCatalog(); compute();
+});
+$('rack').addEventListener('click', e => {
+  const b = e.target.closest('[data-r]'); if (!b) return;
+  const row = $('paints').querySelector(`.paint[data-i="${b.dataset.r}"]`); if (!row) return;
+  row.scrollIntoView({ block: 'center' }); row.querySelector('[data-f=hexText]').focus();
+});
+
 function renderPaints() {
+  renderRack();
   $('paints').innerHTML = state.paints.map((p, i) => `<div class="paint${p.on ? '' : ' off'}" data-i="${i}">
     <input type="color" value="${esc(p.hex)}" data-f="hex" aria-label="Màu của ${esc(pname(p))}">
     <input type="text" value="${esc(p.hex.toUpperCase())}" data-f="hexText" aria-label="Mã hex của ${esc(pname(p))}" spellcheck="false" autocomplete="off" maxlength="7" title="${esc(p.ref || '')}">

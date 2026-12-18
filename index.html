@@ -65,6 +65,14 @@ th{font-weight:500;color:var(--mute);font-size:14px}
 .paint.off input[type=text]{opacity:.45;text-decoration:line-through}
 #guide:empty{display:none}
 .grow{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:6px;margin-top:6px}.grow button{padding:0}
+.rack{display:flex;flex-wrap:wrap;gap:12px 8px;padding:12px 8px 0;border-bottom:8px solid light-dark(#8a6a48,#5a4632);border-radius:4px;background:light-dark(#efe9df,#1a1916)}
+.btl{display:flex;flex-direction:column;align-items:center;width:58px;background:none;border:0;padding:0;min-height:0;cursor:pointer}
+.btl i{display:block;width:30px;height:12px;border-radius:3px 3px 0 0;background:#3a3a3f}
+.btl b{display:block;width:44px;height:46px;border-radius:6px;border:1px solid #0003;box-shadow:inset -6px 0 0 #ffffff22}
+.btl span{font-size:11px;line-height:1.2;text-align:center;margin:3px 0 6px;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btl.off{opacity:.35}
+.rres{display:grid;gap:6px;margin-top:8px;max-height:260px;overflow:auto}
+.rres div{display:flex;gap:8px;align-items:center}.rres div span{flex:1}.rres button{min-height:40px}
 .jump{display:none}
 .paint>:nth-child(1){grid-area:c}.paint>:nth-child(2){grid-area:x}.paint>:nth-child(3){grid-area:b}.paint>:nth-child(4){grid-area:n}.paint>:nth-child(5){grid-area:k}.paint>:nth-child(6){grid-area:s;width:auto}.paint{grid-template-areas:"c x x b n n" "k k s s t d";grid-template-columns:44px repeat(4,minmax(0,1fr)) 44px}.paint>:nth-child(7){grid-area:t}.paint>:nth-child(8){grid-area:d}
 .st{display:flex;align-items:center;gap:8px;margin:0;color:var(--mute);font-size:14px}.st span{display:none;flex:none}
@@ -135,12 +143,17 @@ a{color:var(--acc)}
     </section>
 
     <section class="card">
-      <h2>Sơn cậu đang có</h2>
+      <h2>Giá sơn</h2>
+      <div id="rack" class="rack" aria-label="Các lọ trên giá"></div>
+      <h3 style="font-size:16px;margin:14px 0 4px">Nạp màu từ danh mục</h3>
+      <div class="row"><div><label for="rackQ">Tìm mã hoặc tên (C, GX, SM, H…)</label><input id="rackQ" type="search" placeholder="C38, olive, H59…" autocomplete="off"></div></div>
+      <div id="rackRes" class="rres"></div>
+      <h3 style="font-size:16px;margin:16px 0 4px">Sửa lọ trên giá</h3>
       <p class="tag">Gõ mã hex vào ô cạnh ô màu (vd #014DA1) để đổi màu của lọ. "Độ mạnh" tăng lên nếu màu đó lấn át khi pha (đen, xanh thường mạnh hơn trắng).</p>
       <div class="phead"><span>Màu</span><span>Hex</span><span>Hãng</span><span>Tên</span><span>Loại</span><span>Độ mạnh</span><span>Dùng · Xoá</span></div>
       <div id="paints"></div>
       <div class="row" style="margin-top:12px">
-        <button class="pri" id="add">Thêm sơn</button>
+        <button id="add">Thêm màu tự nhập</button>
         <button id="reset">Khôi phục danh sách gốc</button>
       </div>
       <p class="tag" style="margin-top:10px">Nguồn mã màu: Sunin7 Red, Yellow, Magenta, Black theo màu Gaia tương đương trên paint-vault. White theo C1/GX1, Blue theo C5/GX5. Silver, Bright Gold theo ảnh SEM01, SEM02. Clear Green theo Gaia trên paint-vault. Còn lại là ước lượng. Cậu gõ hex thẳng vào ô cạnh ô màu để sửa.</p>
