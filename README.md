@@ -1,4 +1,4 @@
-# Pha màu Mr. Color
+# Color mixing pro max
 
 Static web tool (all owned paints pre-thinned 1:2, airbrush 0.3/0.5 at 20 PSI) (index.html + app.js + engine.js + data.js, no build step) that turns the paints you own into recipes for any Mr. Color code.
 
