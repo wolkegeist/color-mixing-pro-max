@@ -1,0 +1,4617 @@
+{
+"C1": {
+"hex": "#ffffff",
+"name": "WHITE",
+"fin": "G",
+"eq": {
+"H": "1",
+"N": "1"
+},
+"how": "vec",
+"pg": 0
+},
+"C2": {
+"hex": "#231f20",
+"name": "BLACK",
+"fin": "G",
+"eq": {
+"H": "2",
+"N": "2"
+},
+"how": "vec",
+"pg": 0
+},
+"C3": {
+"hex": "#ed1c24",
+"name": "RED",
+"fin": "G",
+"eq": {
+"H": "3",
+"N": "3"
+},
+"how": "vec",
+"pg": 0
+},
+"C4": {
+"hex": "#ffdd00",
+"name": "YELLOW",
+"fin": "G",
+"eq": {
+"H": "4",
+"N": "4"
+},
+"how": "vec",
+"pg": 0
+},
+"C5": {
+"hex": "#005aaa",
+"name": "BLUE",
+"fin": "G",
+"eq": {
+"H": "5",
+"N": "5"
+},
+"how": "vec",
+"pg": 0
+},
+"C6": {
+"hex": "#006835",
+"name": "GREEN",
+"fin": "G",
+"eq": {
+"H": "6",
+"N": "6"
+},
+"how": "vec",
+"pg": 0
+},
+"C7": {
+"hex": "#ca4136",
+"name": "BROWN",
+"fin": "G",
+"eq": {
+"H": "7",
+"N": "7"
+},
+"how": "vec",
+"pg": 0
+},
+"C8": {
+"hex": "#d1d3d4",
+"name": "SILVER",
+"fin": "ME",
+"eq": {
+"H": "8",
+"N": "8"
+},
+"how": "vec",
+"pg": 0
+},
+"C9": {
+"hex": "#dcaf31",
+"name": "GOLD",
+"fin": "ME",
+"eq": {
+"H": "9",
+"N": "9"
+},
+"how": "vec",
+"pg": 0
+},
+"C11": {
+"hex": "#b4bbbf",
+"name": "LIGHT GULL GRAY",
+"fin": "SG",
+"eq": {
+"H": "51",
+"N": "51"
+},
+"how": "vec",
+"pg": 0
+},
+"C12": {
+"hex": "#6f5f3c",
+"name": "OLIVE DRAB(1)",
+"fin": "SG",
+"eq": {
+"H": "52",
+"N": "52"
+},
+"how": "vec",
+"pg": 0
+},
+"C13": {
+"hex": "#677a83",
+"name": "NEUTRAL GRAY",
+"fin": "SG",
+"eq": {
+"H": "53",
+"N": "22"
+},
+"how": "vec",
+"pg": 0
+},
+"C14": {
+"hex": "#234f5b",
+"name": "NAVY BLUE",
+"fin": "SG",
+"eq": {
+"H": "54",
+"N": "54"
+},
+"how": "vec",
+"pg": 0
+},
+"C15": {
+"hex": "#003920",
+"name": "IJN GREEN (NAKAJIMA)",
+"fin": "SG",
+"eq": {
+"H": "59",
+"N": "36"
+},
+"how": "vec",
+"pg": 0
+},
+"C16": {
+"hex": "#22543f",
+"name": "IJA GREEN",
+"fin": "SG",
+"eq": {
+"H": "60",
+"N": "60"
+},
+"how": "vec",
+"pg": 0
+},
+"C17": {
+"hex": "#51544c",
+"name": "RLM71 DARK GREEN",
+"fin": "SG",
+"eq": {
+"H": "64"
+},
+"how": "vec",
+"pg": 0
+},
+"C18": {
+"hex": "#273c4d",
+"name": "RLM70 BLACK GREEN",
+"fin": "SG",
+"eq": {
+"H": "65"
+},
+"how": "vec",
+"pg": 0
+},
+"C19": {
+"hex": "#9d8145",
+"name": "SANDY BROWN",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C20": {
+"hex": "#4dbfa5",
+"name": "LIGHT BLUE",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C132": {
+"hex": "#6f5f3c",
+"name": "EARTH GREEN",
+"fin": "M",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C135": {
+"hex": "#369954",
+"name": "RUSSIAN GREEN(1)",
+"fin": "M",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C136": {
+"hex": "#3a6149",
+"name": "RUSSIAN GREEN(2)",
+"fin": "M",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C137": {
+"hex": "#231f20",
+"name": "TIRE BLACK",
+"fin": "M",
+"eq": {
+"H": "77",
+"N": "77"
+},
+"how": "vec",
+"pg": 0
+},
+"C138": {
+"hex": "#00a650",
+"name": "CLEAR GREEN",
+"fin": "G",
+"eq": {
+"H": "94",
+"N": "94"
+},
+"how": "vec",
+"pg": 0
+},
+"C151": {
+"hex": "#ffffff",
+"name": "WHITE PEARL",
+"fin": "PA",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C156": {
+"hex": "#ffffff",
+"name": "Ⅳ SUPER WHITE",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C158": {
+"hex": "#da2128",
+"name": "SUPER ITALIAN RED",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C159": {
+"hex": "#d1d3d4",
+"name": "SUPER SILVER",
+"fin": "ME",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C171": {
+"hex": "#ed1c24",
+"name": "FLUORESCENT RED",
+"fin": "SG",
+"eq": {
+"H": "101",
+"N": "101"
+},
+"how": "vec",
+"pg": 0
+},
+"C122": {
+"hex": "#64855b",
+"name": "RLM82 LIGHT GREEN",
+"fin": "SG",
+"eq": {
+"H": "422"
+},
+"how": "vec",
+"pg": 0
+},
+"C123": {
+"hex": "#3c5c53",
+"name": "RLM83 DARK GREEN",
+"fin": "SG",
+"eq": {
+"H": "423"
+},
+"how": "vec",
+"pg": 0
+},
+"C124": {
+"hex": "#034b24",
+"name": "DARK GREEN (MITSUBISHI)",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C125": {
+"hex": "#000e23",
+"name": "COWLING COLOR",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C126": {
+"hex": "#546949",
+"name": "COCKPIT COLOR (MITSUBISHI)",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C127": {
+"hex": "#a2b180",
+"name": "COCKPIT COLOR (NAKAJIMA)",
+"fin": "SG",
+"eq": {
+"N": "127"
+},
+"how": "vec",
+"pg": 0
+},
+"C128": {
+"hex": "#a5aba1",
+"name": "GRAY GREEN",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C129": {
+"hex": "#536955",
+"name": "DARK GREEN (NAKAJIMA)",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C130": {
+"hex": "#566348",
+"name": "DARK GREEN (KAWASAKI)",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C131": {
+"hex": "#4b2014",
+"name": "RED BROWN",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C112": {
+"hex": "#f9b5b2",
+"name": "CHARACTER FLESH(2)",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C113": {
+"hex": "#faa619",
+"name": "RLM04 YELLOW",
+"fin": "SG",
+"eq": {
+"H": "413"
+},
+"how": "vec",
+"pg": 0
+},
+"C114": {
+"hex": "#c9234a",
+"name": "RLM23 RED",
+"fin": "SG",
+"eq": {
+"H": "414"
+},
+"how": "vec",
+"pg": 0
+},
+"C115": {
+"hex": "#6d92a0",
+"name": "RLM65 LIGHT BLUE",
+"fin": "SG",
+"eq": {
+"H": "67",
+"N": "67"
+},
+"how": "vec",
+"pg": 0
+},
+"C116": {
+"hex": "#404041",
+"name": "RLM66 BLACK GRAY",
+"fin": "SG",
+"eq": {
+"H": "416"
+},
+"how": "vec",
+"pg": 0
+},
+"C117": {
+"hex": "#afcbc9",
+"name": "RLM76 LIGHT BLUE",
+"fin": "SG",
+"eq": {
+"H": "417"
+},
+"how": "vec",
+"pg": 0
+},
+"C118": {
+"hex": "#779fae",
+"name": "RLM78 LIGHT BLUE",
+"fin": "SG",
+"eq": {
+"H": "418"
+},
+"how": "vec",
+"pg": 0
+},
+"C119": {
+"hex": "#92725f",
+"name": "RLM79 SAND YELLOW",
+"fin": "SG",
+"eq": {
+"H": "66",
+"N": "66"
+},
+"how": "vec",
+"pg": 0
+},
+"C120": {
+"hex": "#193f2c",
+"name": "RLM80 OLIVE GREEN",
+"fin": "SG",
+"eq": {
+"H": "420"
+},
+"how": "vec",
+"pg": 0
+},
+"C121": {
+"hex": "#51544c",
+"name": "RLM81 BROWN VIOLET",
+"fin": "SG",
+"eq": {
+"H": "421"
+},
+"how": "vec",
+"pg": 0
+},
+"C92": {
+"hex": "#231f20",
+"name": "SEMI GLOSS BLACK",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C97": {
+"hex": "#aab7af",
+"name": "LIGHT GRAY",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C100": {
+"hex": "#af2a3d",
+"name": "WINE RED",
+"fin": "G",
+"eq": {
+"H": "43",
+"N": "43"
+},
+"how": "vec",
+"pg": 0
+},
+"C101": {
+"hex": "#3b2f20",
+"name": "SMOKE GRAY",
+"fin": "G",
+"eq": {
+"H": "95",
+"N": "95"
+},
+"how": "vec",
+"pg": 0
+},
+"C104": {
+"hex": "#a8b8bf",
+"name": "GUN CHROME",
+"fin": "MG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C107": {
+"hex": "#f0f1ee",
+"name": "CHARACTER WHITE",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C108": {
+"hex": "#c9252b",
+"name": "CHARACTER RED",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C109": {
+"hex": "#f5821f",
+"name": "CHARACTER YELLOW",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C110": {
+"hex": "#074ea2",
+"name": "CHARACTER BLUE",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C111": {
+"hex": "#fdddcf",
+"name": "CHARACTER FLESH(1)",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C73": {
+"hex": "#729998",
+"name": "AIRCRAFT GRAY",
+"fin": "G",
+"eq": {
+"H": "57",
+"N": "57"
+},
+"how": "vec",
+"pg": 0
+},
+"C74": {
+"hex": "#1a737e",
+"name": "AIR SUPERIORITY BLUE",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C75": {
+"hex": "#af2a30",
+"name": "METALLIC RED",
+"fin": "ME",
+"eq": {
+"H": "87",
+"N": "87"
+},
+"how": "vec",
+"pg": 0
+},
+"C76": {
+"hex": "#005aaa",
+"name": "METALLIC BLUE",
+"fin": "ME",
+"eq": {
+"H": "88",
+"N": "88"
+},
+"how": "vec",
+"pg": 0
+},
+"C77": {
+"hex": "#009058",
+"name": "METALLIC GREEN",
+"fin": "ME",
+"eq": {
+"H": "89",
+"N": "89"
+},
+"how": "vec",
+"pg": 0
+},
+"C78": {
+"hex": "#231f20",
+"name": "METAL BLACK",
+"fin": "ME",
+"eq": {
+"H": "28",
+"N": "28"
+},
+"how": "vec",
+"pg": 0
+},
+"C79": {
+"hex": "#ed1c24",
+"name": "SHINE RED",
+"fin": "G",
+"eq": {
+"H": "23",
+"N": "23"
+},
+"how": "vec",
+"pg": 0
+},
+"C80": {
+"hex": "#2e3092",
+"name": "COBALT BLUE",
+"fin": "SG",
+"eq": {
+"H": "35",
+"N": "35"
+},
+"how": "vec",
+"pg": 0
+},
+"C81": {
+"hex": "#7c3139",
+"name": "RUSSET",
+"fin": "G",
+"eq": {
+"H": "33",
+"N": "33"
+},
+"how": "vec",
+"pg": 0
+},
+"C90": {
+"hex": "#c7c8ca",
+"name": "SHINE SILVER",
+"fin": "ME",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C63": {
+"hex": "#f17298",
+"name": "PINK",
+"fin": "G",
+"eq": {
+"H": "19",
+"N": "19"
+},
+"how": "vec",
+"pg": 0
+},
+"C64": {
+"hex": "#1eaa4a",
+"name": "YELLOW GREEN",
+"fin": "G",
+"eq": {
+"H": "16",
+"N": "16"
+},
+"how": "vec",
+"pg": 0
+},
+"C65": {
+"hex": "#074ea2",
+"name": "BRIGHT BLUE",
+"fin": "G",
+"eq": {
+"H": "15",
+"N": "15"
+},
+"how": "vec",
+"pg": 0
+},
+"C66": {
+"hex": "#00a650",
+"name": "BRIGHT GREEN",
+"fin": "G",
+"eq": {
+"H": "26",
+"N": "26"
+},
+"how": "vec",
+"pg": 0
+},
+"C67": {
+"hex": "#483087",
+"name": "PURPLE",
+"fin": "G",
+"eq": {
+"H": "39",
+"N": "39"
+},
+"how": "vec",
+"pg": 0
+},
+"C68": {
+"hex": "#da2128",
+"name": "MADDER RED",
+"fin": "G",
+"eq": {
+"H": "86",
+"N": "86"
+},
+"how": "vec",
+"pg": 0
+},
+"C69": {
+"hex": "#f6f3ee",
+"name": "OFF WHITE",
+"fin": "G",
+"eq": {
+"H": "21",
+"N": "21"
+},
+"how": "vec",
+"pg": 0
+},
+"C70": {
+"hex": "#3a4940",
+"name": "DARK GREEN",
+"fin": "M",
+"eq": {},
+"how": "vec",
+"pg": 0
+},
+"C71": {
+"hex": "#38494e",
+"name": "MIDNIGHT BLUE",
+"fin": "G",
+"eq": {
+"H": "55",
+"N": "55"
+},
+"how": "vec",
+"pg": 0
+},
+"C72": {
+"hex": "#2d5562",
+"name": "INTERMEDIATE BLUE",
+"fin": "SG",
+"eq": {
+"H": "56",
+"N": "56"
+},
+"how": "vec",
+"pg": 0
+},
+"C52": {
+"hex": "#405651",
+"name": "FIELD GRAY(2)",
+"fin": "M",
+"eq": {
+"H": "48"
+},
+"how": "vec",
+"pg": 0
+},
+"C54": {
+"hex": "#3a4940",
+"name": "KHAKI GREEN",
+"fin": "M",
+"eq": {
+"H": "80",
+"N": "80"
+},
+"how": "vec",
+"pg": 0
+},
+"C55": {
+"hex": "#5b573d",
+"name": "KHAKI J・UK・Ⅱ",
+"fin": "M",
+"eq": {
+"H": "81",
+"N": "81"
+},
+"how": "vec",
+"pg": 0
+},
+"C56": {
+"hex": "#6f9f9b",
+"name": "IJN GRAY GREEN (NAKAJIMA)",
+"fin": "SG",
+"eq": {
+"N": "62"
+},
+"how": "vec",
+"pg": 0
+},
+"C57": {
+"hex": "#007b72",
+"name": "METALLIC BLUE GREEN",
+"fin": "ME",
+"eq": {
+"H": "63",
+"N": "63"
+},
+"how": "vec",
+"pg": 0
+},
+"C58": {
+"hex": "#f47920",
+"name": "ORANGE YELLOW",
+"fin": "SG",
+"eq": {
+"H": "24",
+"N": "24"
+},
+"how": "vec",
+"pg": 0
+},
+"C59": {
+"hex": "#ef4023",
+"name": "ORANGE",
+"fin": "G",
+"eq": {
+"H": "14",
+"N": "14"
+},
+"how": "vec",
+"pg": 0
+},
+"C60": {
+"hex": "#959480",
+"name": "RLM02 GRAY",
+"fin": "SG",
+"eq": {
+"H": "70",
+"N": "70"
+},
+"how": "vec",
+"pg": 0
+},
+"C61": {
+"hex": "#58575c",
+"name": "BURNT IRON",
+"fin": "ME",
+"eq": {
+"H": "76",
+"N": "76"
+},
+"how": "vec",
+"pg": 0
+},
+"C62": {
+"hex": "#ffffff",
+"name": "FLAT WHITE",
+"fin": "M",
+"eq": {
+"H": "11",
+"N": "11"
+},
+"how": "vec",
+"pg": 0
+},
+"C42": {
+"hex": "#4d3538",
+"name": "MAHOGANY",
+"fin": "SG",
+"eq": {
+"H": "84",
+"N": "84"
+},
+"how": "vec",
+"pg": 0
+},
+"C43": {
+"hex": "#71513a",
+"name": "WOOD BROWN",
+"fin": "SG",
+"eq": {
+"H": "37",
+"N": "37"
+},
+"how": "vec",
+"pg": 0
+},
+"C44": {
+"hex": "#c4a26e",
+"name": "TAN",
+"fin": "SG",
+"eq": {
+"H": "27",
+"N": "27"
+},
+"how": "vec",
+"pg": 0
+},
+"C45": {
+"hex": "#b9b084",
+"name": "SAIL COLOR",
+"fin": "SG",
+"eq": {
+"H": "85",
+"N": "85"
+},
+"how": "vec",
+"pg": 0
+},
+"C46": {
+"hex": "#ffffff",
+"name": "CLEAR",
+"fin": "G",
+"eq": {
+"H": "30",
+"N": "30"
+},
+"how": "vec",
+"pg": 0
+},
+"C47": {
+"hex": "#ed1c24",
+"name": "CLEAR RED",
+"fin": "G",
+"eq": {
+"H": "90",
+"N": "90"
+},
+"how": "vec",
+"pg": 0
+},
+"C48": {
+"hex": "#ffd401",
+"name": "CLEAR YELLOW",
+"fin": "G",
+"eq": {
+"H": "91",
+"N": "91"
+},
+"how": "vec",
+"pg": 0
+},
+"C49": {
+"hex": "#f26522",
+"name": "CLEAR ORANGE",
+"fin": "G",
+"eq": {
+"H": "92",
+"N": "92"
+},
+"how": "vec",
+"pg": 0
+},
+"C50": {
+"hex": "#00aeef",
+"name": "CLEAR BLUE",
+"fin": "G",
+"eq": {
+"H": "93",
+"N": "93"
+},
+"how": "vec",
+"pg": 0
+},
+"C51": {
+"hex": "#e3ac7c",
+"name": "FLESH",
+"fin": "SG",
+"eq": {
+"H": "44",
+"N": "44"
+},
+"how": "vec",
+"pg": 0
+},
+"C32": {
+"hex": "#485d64",
+"name": "DARK GRAY(2)",
+"fin": "SG",
+"eq": {
+"H": "83",
+"N": "83"
+},
+"how": "vec",
+"pg": 0
+},
+"C33": {
+"hex": "#231f20",
+"name": "FLAT BLACK",
+"fin": "M",
+"eq": {
+"H": "12",
+"N": "12"
+},
+"how": "vec",
+"pg": 0
+},
+"C34": {
+"hex": "#0095da",
+"name": "SKY BLUE",
+"fin": "G",
+"eq": {
+"H": "25",
+"N": "25"
+},
+"how": "vec",
+"pg": 0
+},
+"C35": {
+"hex": "#94b0be",
+"name": "IJN GRAY (MITSUBISHI)",
+"fin": "SG",
+"eq": {
+"H": "61",
+"N": "61"
+},
+"how": "vec",
+"pg": 0
+},
+"C36": {
+"hex": "#264142",
+"name": "RLM74 GRAY GREEN",
+"fin": "SG",
+"eq": {
+"H": "68",
+"N": "68"
+},
+"how": "vec",
+"pg": 0
+},
+"C37": {
+"hex": "#546460",
+"name": "RLM75 GRAY VIOLET",
+"fin": "SG",
+"eq": {
+"H": "69",
+"N": "69"
+},
+"how": "vec",
+"pg": 0
+},
+"C38": {
+"hex": "#44503d",
+"name": "DRAB(2) OLIVE",
+"fin": "M",
+"eq": {
+"H": "78",
+"N": "78"
+},
+"how": "vec",
+"pg": 0
+},
+"C39": {
+"hex": "#ba9765",
+"name": "DARK YELLOW (SANDY YELLOW)",
+"fin": "M",
+"eq": {
+"H": "79",
+"N": "79"
+},
+"how": "vec",
+"pg": 0
+},
+"C40": {
+"hex": "#2f4248",
+"name": "GERMAN GRAY",
+"fin": "M",
+"eq": {
+"H": "32",
+"N": "32"
+},
+"how": "vec",
+"pg": 0
+},
+"C41": {
+"hex": "#573438",
+"name": "RED BROWN",
+"fin": "M",
+"eq": {
+"H": "47",
+"N": "47"
+},
+"how": "vec",
+"pg": 0
+},
+"C21": {
+"hex": "#aa8a4b",
+"name": "MIDDLE STONE",
+"fin": "SG",
+"eq": {
+"H": "71",
+"N": "71"
+},
+"how": "vec",
+"pg": 0
+},
+"C22": {
+"hex": "#5c5144",
+"name": "DARK EARTH",
+"fin": "SG",
+"eq": {
+"H": "72",
+"N": "72"
+},
+"how": "vec",
+"pg": 0
+},
+"C23": {
+"hex": "#4b604d",
+"name": "DARK GREEN(2)",
+"fin": "SG",
+"eq": {
+"H": "73",
+"N": "73"
+},
+"how": "vec",
+"pg": 0
+},
+"C25": {
+"hex": "#707863",
+"name": "DARK SEAGRAY",
+"fin": "SG",
+"eq": {
+"H": "75"
+},
+"how": "vec",
+"pg": 0
+},
+"C26": {
+"hex": "#cfdaaa",
+"name": "DUCK EGG GREEN",
+"fin": "SG",
+"eq": {
+"H": "74"
+},
+"how": "vec",
+"pg": 0
+},
+"C27": {
+"hex": "#b2a335",
+"name": "INTERIOR GREEN",
+"fin": "SG",
+"eq": {
+"H": "58",
+"N": "58"
+},
+"how": "vec",
+"pg": 0
+},
+"C28": {
+"hex": "#231f20",
+"name": "STEEL",
+"fin": "ME",
+"eq": {
+"H": "18",
+"N": "18"
+},
+"how": "vec",
+"pg": 0
+},
+"C29": {
+"hex": "#61343b",
+"name": "HULL RED",
+"fin": "SG",
+"eq": {
+"H": "17",
+"N": "17"
+},
+"how": "vec",
+"pg": 0
+},
+"C30": {
+"hex": "#ffffff",
+"name": "FLAT BASE",
+"fin": "M",
+"eq": {
+"H": "40",
+"N": "40"
+},
+"how": "vec",
+"pg": 0
+},
+"C31": {
+"hex": "#848c8d",
+"name": "DARK GRAY(1)",
+"fin": "SG",
+"eq": {
+"H": "82",
+"N": "82"
+},
+"how": "vec",
+"pg": 0
+},
+"C10": {
+"hex": "#cd733a",
+"name": "COPPER",
+"fin": "ME",
+"eq": {
+"H": "10",
+"N": "10"
+},
+"how": "vec",
+"pg": 0
+},
+"C331": {
+"hex": "#555e63",
+"name": "DARK SEAGRAY BS381C 638",
+"fin": "SG",
+"eq": {
+"H": "331"
+},
+"how": "vec",
+"pg": 1
+},
+"C332": {
+"hex": "#8e988e",
+"name": "LIGHT AIRCRAFT GRAY BS381C 627",
+"fin": "SG",
+"eq": {
+"H": "332"
+},
+"how": "vec",
+"pg": 1
+},
+"C333": {
+"hex": "#334f5b",
+"name": "EXTRA DARK SEAGRAY BS381C 640",
+"fin": "SG",
+"eq": {
+"H": "333"
+},
+"how": "vec",
+"pg": 1
+},
+"C334": {
+"hex": "#809494",
+"name": "BARLEY GRAY BS4800/18B21",
+"fin": "SG",
+"eq": {
+"H": "334"
+},
+"how": "vec",
+"pg": 1
+},
+"C335": {
+"hex": "#63797d",
+"name": "MEDIUM SEAGRAY BS381C 637",
+"fin": "SG",
+"eq": {
+"H": "335"
+},
+"how": "vec",
+"pg": 1
+},
+"C336": {
+"hex": "#6c8e72",
+"name": "HEMP BS4800/10B21",
+"fin": "SG",
+"eq": {
+"H": "336"
+},
+"how": "vec",
+"pg": 1
+},
+"C337": {
+"hex": "#47767e",
+"name": "GRAYISH BLUE FS35237",
+"fin": "SG",
+"eq": {
+"H": "337"
+},
+"how": "vec",
+"pg": 1
+},
+"C338": {
+"hex": "#b4bbbf",
+"name": "LIGHT GRAY FS36495",
+"fin": "SG",
+"eq": {
+"H": "338"
+},
+"how": "vec",
+"pg": 1
+},
+"C339": {
+"hex": "#334f5b",
+"name": "ENGINE GRAY FS16081",
+"fin": "G",
+"eq": {
+"H": "339"
+},
+"how": "vec",
+"pg": 1
+},
+"C340": {
+"hex": "#3e5c43",
+"name": "FIELD GREEN FS34097",
+"fin": "SG",
+"eq": {
+"H": "340"
+},
+"how": "vec",
+"pg": 1
+},
+"C321": {
+"hex": "#ae8d71",
+"name": "LIGHT BROWN",
+"fin": "SG",
+"eq": {
+"H": "321"
+},
+"how": "vec",
+"pg": 1
+},
+"C322": {
+"hex": "#313c5a",
+"name": "PHTHALO CYANNE BLUE",
+"fin": "G",
+"eq": {
+"H": "322"
+},
+"how": "vec",
+"pg": 1
+},
+"C323": {
+"hex": "#00b9f2",
+"name": "LIGHT BLUE",
+"fin": "G",
+"eq": {
+"H": "323"
+},
+"how": "vec",
+"pg": 1
+},
+"C324": {
+"hex": "#88a5a3",
+"name": "LIGHT GRAY",
+"fin": "M",
+"eq": {
+"H": "324"
+},
+"how": "vec",
+"pg": 1
+},
+"C325": {
+"hex": "#9faba3",
+"name": "GRAY FS26440",
+"fin": "SG",
+"eq": {
+"H": "325"
+},
+"how": "vec",
+"pg": 1
+},
+"C326": {
+"hex": "#35354e",
+"name": "BLUE FS15044",
+"fin": "G",
+"eq": {
+"H": "326"
+},
+"how": "vec",
+"pg": 1
+},
+"C327": {
+"hex": "#9e2d33",
+"name": "RED FS11136",
+"fin": "G",
+"eq": {
+"H": "327"
+},
+"how": "vec",
+"pg": 1
+},
+"C328": {
+"hex": "#313c5a",
+"name": "BLUE FS15050",
+"fin": "G",
+"eq": {
+"H": "328"
+},
+"how": "vec",
+"pg": 1
+},
+"C329": {
+"hex": "#f99d1c",
+"name": "YELLOW FS13538",
+"fin": "G",
+"eq": {
+"H": "329"
+},
+"how": "vec",
+"pg": 1
+},
+"C330": {
+"hex": "#435050",
+"name": "DARK GREEN BS381C/641",
+"fin": "SG",
+"eq": {
+"H": "330"
+},
+"how": "vec",
+"pg": 1
+},
+"C391": {
+"hex": "#00ad92",
+"name": "INTERIOR TURQUOISE GREEN(SOVIET)",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C392": {
+"hex": "#1c9ebc",
+"name": "INTERIOR BLUE (SOVIET)",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C393": {
+"hex": "#050005",
+"name": "RUSSIAN AIRCRAFT BLUE",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C351": {
+"hex": "#78774e",
+"name": "ZINC-CHROMATE TYPE FS34151",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C352": {
+"hex": "#b69e34",
+"name": "CHROMATE YELLOW PRIMER FS33481",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C361": {
+"hex": "#3a3f36",
+"name": "DARK GREEN BS641",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C362": {
+"hex": "#5b676c",
+"name": "OCEAN GRAY",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C363": {
+"hex": "#768a91",
+"name": "MEDIUM SEAGRAY BS637",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C364": {
+"hex": "#6c8366",
+"name": "AIRCRAFT GRAY GREEN BS283",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C365": {
+"hex": "#00001d",
+"name": "GLOSS SEABLUE FS151042",
+"fin": "C G",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C366": {
+"hex": "#567082",
+"name": "INTERMEDIATE BLUE FS35164",
+"fin": "C M",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C367": {
+"hex": "#658890",
+"name": "BLUE GRAY FS35189",
+"fin": "C M",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C368": {
+"hex": "#a0b497",
+"name": "SKY BS381C/210",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C369": {
+"hex": "#594e36",
+"name": "DARK EARTH BS381C/450",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C370": {
+"hex": "#5583ac",
+"name": "AZURE BLUE",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C374": {
+"hex": "#507fa4",
+"name": "JASDF SHALLOW OCEAN BLUE",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C375": {
+"hex": "#262d43",
+"name": "JASDF DEEP OCEAN BLUE",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C376": {
+"hex": "#b2bebc",
+"name": "JASDF RADOME GRAY",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C383": {
+"hex": "#274f42",
+"name": "DARK GREEN (KAWANISHI)",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C384": {
+"hex": "#7e7f49",
+"name": "COCKPIT COLOR (KAWANISHI)",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C385": {
+"hex": "#b1101a",
+"name": "RED(IJN AIRCRAFT MARKING)",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C601": {
+"hex": "#888b93",
+"name": "IJN HULL COLOR/KURE",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C602": {
+"hex": "#6f7272",
+"name": "IJN HULL COLOR/SASEBO",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C603": {
+"hex": "#989eaa",
+"name": "IJN HULL COLOR/MAIZURU",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C604": {
+"hex": "#4e7744",
+"name": "IJN TYPE21 CAMOFLAGE COLOR",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C605": {
+"hex": "#7ca972",
+"name": "IJN TYPE22 CAMOFLAGE COLOR",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C606": {
+"hex": "#674b44",
+"name": "IJN LINOLEUM DECK COLOR",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C607": {
+"hex": "#6e767b",
+"name": "JMSDF 2704 GRAY N5",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C608": {
+"hex": "#52595d",
+"name": "JMSDF 2705 DARK GRAY N4",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C609": {
+"hex": "#3e4347",
+"name": "JMSDF CLEATED DECK COLOR",
+"fin": "C M",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C511": {
+"hex": "#4d5e36",
+"name": "RUSSIAN GREEN \"4BO\"",
+"fin": "C M",
+"eq": {
+"H": "511"
+},
+"how": "vec",
+"pg": 1
+},
+"C512": {
+"hex": "#5f6237",
+"name": "RUSSIAN GREEN \"4BO\" 1947-",
+"fin": "C M",
+"eq": {
+"H": "512"
+},
+"how": "vec",
+"pg": 1
+},
+"C513": {
+"hex": "#3b4c5a",
+"name": "DARK GRAY \"DUNKEL GRAU\"",
+"fin": "C M",
+"eq": {
+"H": "513"
+},
+"how": "vec",
+"pg": 1
+},
+"C514": {
+"hex": "#4b6d79",
+"name": "GRAY \"GRAU\"",
+"fin": "C M",
+"eq": {
+"H": "514"
+},
+"how": "vec",
+"pg": 1
+},
+"C515": {
+"hex": "#54767f",
+"name": "FADED GRAY \"BLASSGRAU\"",
+"fin": "C M",
+"eq": {
+"H": "515"
+},
+"how": "vec",
+"pg": 1
+},
+"C516": {
+"hex": "#394537",
+"name": "DARK GREEN 3414",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C517": {
+"hex": "#48392d",
+"name": "BROWN 3606",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C518": {
+"hex": "#37331e",
+"name": "OLIVE DRAB 2314",
+"fin": "C SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C519": {
+"hex": "#404d3a",
+"name": "BRONZEGRUN",
+"fin": "C M",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C520": {
+"hex": "#523b27",
+"name": "LEDERBRAUN",
+"fin": "C M",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C521": {
+"hex": "#24292b",
+"name": "TEER SCHWARZ",
+"fin": "C M",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C522": {
+"hex": "#594f4e",
+"name": "GROUND COLOR",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C523": {
+"hex": "#58624e",
+"name": "GRASS COLOR",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C524": {
+"hex": "#877a47",
+"name": "HAY COLOR",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C525": {
+"hex": "#36503e",
+"name": "GREEN",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C526": {
+"hex": "#856654",
+"name": "BROWN",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C527": {
+"hex": "#9e7d5a",
+"name": "KHAKI",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C528": {
+"hex": "#c3ac86",
+"name": "IDF GRAY1 (-1981 SINAI)",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C529": {
+"hex": "#867e70",
+"name": "IDF GRAY2 (-1981 GOLAN)",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C530": {
+"hex": "#7e7562",
+"name": "IDF GRAY3 (MODERN)",
+"fin": "C M75%",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C311": {
+"hex": "#e5e6cf",
+"name": "GRAY FS36622",
+"fin": "SG",
+"eq": {
+"H": "311"
+},
+"how": "vec",
+"pg": 1
+},
+"C312": {
+"hex": "#418765",
+"name": "GREEN FS34227",
+"fin": "SG",
+"eq": {
+"H": "312"
+},
+"how": "vec",
+"pg": 1
+},
+"C313": {
+"hex": "#e4be8a",
+"name": "YELLOW FS33531",
+"fin": "SG",
+"eq": {
+"H": "313"
+},
+"how": "vec",
+"pg": 1
+},
+"C314": {
+"hex": "#e3f2e7",
+"name": "BLUE FS35622",
+"fin": "SG",
+"eq": {
+"H": "314"
+},
+"how": "vec",
+"pg": 1
+},
+"C315": {
+"hex": "#94a8a3",
+"name": "GRAY FS16440",
+"fin": "G",
+"eq": {
+"H": "315"
+},
+"how": "vec",
+"pg": 1
+},
+"C316": {
+"hex": "#ffffff",
+"name": "WHITE FS17875",
+"fin": "G",
+"eq": {
+"H": "316"
+},
+"how": "vec",
+"pg": 1
+},
+"C317": {
+"hex": "#707a71",
+"name": "GRAY FS36231",
+"fin": "M",
+"eq": {
+"H": "317"
+},
+"how": "vec",
+"pg": 1
+},
+"C318": {
+"hex": "#fecf8d",
+"name": "RADOME",
+"fin": "SG",
+"eq": {
+"H": "318"
+},
+"how": "vec",
+"pg": 1
+},
+"C319": {
+"hex": "#247260",
+"name": "LIGHT GREEN",
+"fin": "SG",
+"eq": {
+"H": "319"
+},
+"how": "vec",
+"pg": 1
+},
+"C320": {
+"hex": "#4b5d4d",
+"name": "DARK GREEN",
+"fin": "SG",
+"eq": {
+"H": "320"
+},
+"how": "vec",
+"pg": 1
+},
+"C301": {
+"hex": "#3c424c",
+"name": "GRAY FS36081",
+"fin": "SG",
+"eq": {
+"H": "301"
+},
+"how": "vec",
+"pg": 1
+},
+"C302": {
+"hex": "#3b5c59",
+"name": "GREEN FS34092",
+"fin": "SG",
+"eq": {
+"H": "302"
+},
+"how": "vec",
+"pg": 1
+},
+"C303": {
+"hex": "#54645a",
+"name": "GREEN FS34102",
+"fin": "SG",
+"eq": {
+"H": "303"
+},
+"how": "vec",
+"pg": 1
+},
+"C304": {
+"hex": "#49433b",
+"name": "OLIVE DRAB FS34087",
+"fin": "SG",
+"eq": {
+"H": "304"
+},
+"how": "vec",
+"pg": 1
+},
+"C305": {
+"hex": "#4d7070",
+"name": "GRAY FS36118",
+"fin": "SG",
+"eq": {
+"H": "305"
+},
+"how": "vec",
+"pg": 1
+},
+"C306": {
+"hex": "#6b888a",
+"name": "GRAY FS36270",
+"fin": "SG",
+"eq": {
+"H": "306"
+},
+"how": "vec",
+"pg": 1
+},
+"C307": {
+"hex": "#6a8891",
+"name": "GRAY FS36320",
+"fin": "SG",
+"eq": {
+"H": "307"
+},
+"how": "vec",
+"pg": 1
+},
+"C308": {
+"hex": "#7d9b9f",
+"name": "GRAY FS36375",
+"fin": "SG",
+"eq": {
+"H": "308"
+},
+"how": "vec",
+"pg": 1
+},
+"C309": {
+"hex": "#3b5c59",
+"name": "GREEN FS34079",
+"fin": "SG",
+"eq": {
+"H": "309"
+},
+"how": "vec",
+"pg": 1
+},
+"C310": {
+"hex": "#766758",
+"name": "BROWN FS30219",
+"fin": "SG",
+"eq": {
+"H": "310"
+},
+"how": "vec",
+"pg": 1
+},
+"C172": {
+"hex": "#fff200",
+"name": "FLUORESCENT YELLOW",
+"fin": "SG",
+"eq": {
+"H": "97",
+"N": "97"
+},
+"how": "vec",
+"pg": 1
+},
+"C173": {
+"hex": "#ee3124",
+"name": "FLUORESCENT ORANGE",
+"fin": "SG",
+"eq": {
+"H": "98",
+"N": "98"
+},
+"how": "vec",
+"pg": 1
+},
+"C174": {
+"hex": "#ed0972",
+"name": "FLUORESCENT PINK",
+"fin": "SG",
+"eq": {
+"H": "99",
+"N": "99"
+},
+"how": "vec",
+"pg": 1
+},
+"C175": {
+"hex": "#00a650",
+"name": "FLUORESCENT GREEN",
+"fin": "SG",
+"eq": {
+"H": "100",
+"N": "100"
+},
+"how": "vec",
+"pg": 1
+},
+"C181": {
+"hex": "#ffffff",
+"name": "SEMI-GLOSS SUPER CLEAR",
+"fin": "SG",
+"eq": {
+"H": "110"
+},
+"how": "vec",
+"pg": 1
+},
+"C182": {
+"hex": "#ffffff",
+"name": "FLAT CLEAR",
+"fin": "M",
+"eq": {
+"H": "20",
+"N": "20"
+},
+"how": "vec",
+"pg": 1
+},
+"C183": {
+"hex": "#eff2f3",
+"name": "SUPER CLEAR GRAY TONE",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C188": {
+"hex": "#ffffff",
+"name": "FLAT BASE ROUGH",
+"fin": "M",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"C189": {
+"hex": "#ffffff",
+"name": "FLAT BASE SMOOTH",
+"fin": "M",
+"eq": {},
+"how": "vec",
+"pg": 1
+},
+"H110": {
+"hex": "#ffffff",
+"name": "SEMI-GROSS CLEAR",
+"fin": "SG",
+"eq": {
+"C": "181"
+},
+"how": "vec",
+"pg": 5
+},
+"H98": {
+"hex": "#ee3124",
+"name": "FLUORESCENT ORANGE",
+"fin": "",
+"eq": {
+"C": "173",
+"N": "98"
+},
+"how": "vec",
+"pg": 5
+},
+"H97": {
+"hex": "#fff200",
+"name": "FLUORESCENT YELLOW",
+"fin": "",
+"eq": {
+"C": "172",
+"N": "97"
+},
+"how": "vec",
+"pg": 5
+},
+"H99": {
+"hex": "#ed0972",
+"name": "FLUORESCENT PINK",
+"fin": "",
+"eq": {
+"C": "174",
+"N": "99"
+},
+"how": "vec",
+"pg": 5
+},
+"H100": {
+"hex": "#00a650",
+"name": "FLUORESCENT GREEN GH",
+"fin": "",
+"eq": {
+"C": "175",
+"N": "100"
+},
+"how": "vec",
+"pg": 5
+},
+"H101": {
+"hex": "#ed1c24",
+"name": "FLUORESCENT RED",
+"fin": "",
+"eq": {
+"C": "171",
+"N": "101"
+},
+"how": "vec",
+"pg": 5
+},
+"H315": {
+"hex": "#a5bbac",
+"name": "GRAY FS16440",
+"fin": "G",
+"eq": {
+"C": "315"
+},
+"how": "vec",
+"pg": 5
+},
+"H316": {
+"hex": "#ffffff",
+"name": "WHITE FS17875",
+"fin": "G",
+"eq": {
+"C": "316"
+},
+"how": "vec",
+"pg": 5
+},
+"H317": {
+"hex": "#4c635e",
+"name": "GRAY FS36231",
+"fin": "F",
+"eq": {
+"C": "317"
+},
+"how": "vec",
+"pg": 5
+},
+"H318": {
+"hex": "#ffdb7a",
+"name": "RADOME",
+"fin": "SG",
+"eq": {
+"C": "318"
+},
+"how": "vec",
+"pg": 5
+},
+"H319": {
+"hex": "#275547",
+"name": "LIGHT GREEN",
+"fin": "SG",
+"eq": {
+"C": "319"
+},
+"how": "vec",
+"pg": 5
+},
+"H320": {
+"hex": "#2d473e",
+"name": "DARK GREEN",
+"fin": "SG",
+"eq": {
+"C": "320"
+},
+"how": "vec",
+"pg": 5
+},
+"H321": {
+"hex": "#73835b",
+"name": "LIGHT BROWN",
+"fin": "SG",
+"eq": {
+"C": "321"
+},
+"how": "vec",
+"pg": 5
+},
+"H322": {
+"hex": "#34345f",
+"name": "PHTHALO CYANINE BLUE",
+"fin": "G",
+"eq": {
+"C": "322"
+},
+"how": "vec",
+"pg": 5
+},
+"H323": {
+"hex": "#00b4f0",
+"name": "LIGHT BLUE",
+"fin": "G",
+"eq": {
+"C": "323"
+},
+"how": "vec",
+"pg": 5
+},
+"H324": {
+"hex": "#87aca2",
+"name": "LIGHT GRAY",
+"fin": "F",
+"eq": {
+"C": "324"
+},
+"how": "vec",
+"pg": 5
+},
+"H305": {
+"hex": "#4d7070",
+"name": "GRAY FS36118",
+"fin": "SG",
+"eq": {
+"C": "305"
+},
+"how": "vec",
+"pg": 5
+},
+"H306": {
+"hex": "#6b888a",
+"name": "GRAY FS36270",
+"fin": "SG",
+"eq": {
+"C": "306"
+},
+"how": "vec",
+"pg": 5
+},
+"H307": {
+"hex": "#6a8891",
+"name": "GRAY FS36320",
+"fin": "SG",
+"eq": {
+"C": "307"
+},
+"how": "vec",
+"pg": 5
+},
+"H308": {
+"hex": "#7d9b9f",
+"name": "GRAY FS36375",
+"fin": "SG",
+"eq": {
+"C": "308"
+},
+"how": "vec",
+"pg": 5
+},
+"H309": {
+"hex": "#2f4b46",
+"name": "GREEN FS34079",
+"fin": "SG",
+"eq": {
+"C": "309"
+},
+"how": "vec",
+"pg": 5
+},
+"H310": {
+"hex": "#575344",
+"name": "BROWN F S30219",
+"fin": "SG",
+"eq": {
+"C": "310"
+},
+"how": "vec",
+"pg": 5
+},
+"H311": {
+"hex": "#f4f8e8",
+"name": "GRAY FS36622",
+"fin": "SG",
+"eq": {
+"C": "311"
+},
+"how": "vec",
+"pg": 5
+},
+"H312": {
+"hex": "#0e8554",
+"name": "GREEN FS34227",
+"fin": "SG",
+"eq": {
+"C": "312"
+},
+"how": "vec",
+"pg": 5
+},
+"H313": {
+"hex": "#e7c15e",
+"name": "YELLOW FS33531",
+"fin": "SG",
+"eq": {
+"C": "313"
+},
+"how": "vec",
+"pg": 5
+},
+"H314": {
+"hex": "#def1ef",
+"name": "BLUE FS35622",
+"fin": "SG",
+"eq": {
+"C": "314"
+},
+"how": "vec",
+"pg": 5
+},
+"H1": {
+"hex": "#ffffff",
+"name": "WHITE",
+"fin": "G",
+"eq": {
+"C": "1",
+"N": "1"
+},
+"how": "vec",
+"pg": 5
+},
+"H2": {
+"hex": "#231f20",
+"name": "BLACK",
+"fin": "G",
+"eq": {
+"C": "2",
+"N": "2"
+},
+"how": "vec",
+"pg": 5
+},
+"H3": {
+"hex": "#ed1c24",
+"name": "RED",
+"fin": "G",
+"eq": {
+"C": "3",
+"N": "3"
+},
+"how": "vec",
+"pg": 5
+},
+"H4": {
+"hex": "#ffdd00",
+"name": "YELLOW",
+"fin": "G",
+"eq": {
+"C": "4",
+"N": "4"
+},
+"how": "vec",
+"pg": 5
+},
+"H5": {
+"hex": "#005aaa",
+"name": "BLUE",
+"fin": "G",
+"eq": {
+"C": "5",
+"N": "5"
+},
+"how": "vec",
+"pg": 5
+},
+"H6": {
+"hex": "#00904d",
+"name": "GREEN",
+"fin": "G",
+"eq": {
+"C": "6",
+"N": "6"
+},
+"how": "vec",
+"pg": 5
+},
+"H7": {
+"hex": "#ca4136",
+"name": "BROWN",
+"fin": "G",
+"eq": {
+"C": "7",
+"N": "7"
+},
+"how": "vec",
+"pg": 5
+},
+"H8": {
+"hex": "#d1d3d4",
+"name": "SILVER",
+"fin": "M",
+"eq": {
+"C": "8",
+"N": "8"
+},
+"how": "vec",
+"pg": 5
+},
+"H9": {
+"hex": "#dcaf31",
+"name": "GOLD",
+"fin": "M",
+"eq": {
+"C": "9",
+"N": "9"
+},
+"how": "vec",
+"pg": 5
+},
+"H10": {
+"hex": "#cd733a",
+"name": "COPPER",
+"fin": "M",
+"eq": {
+"C": "10",
+"N": "10"
+},
+"how": "vec",
+"pg": 5
+},
+"H91": {
+"hex": "#ffd401",
+"name": "CLEAR YELLOW",
+"fin": "G",
+"eq": {
+"C": "48",
+"N": "91"
+},
+"how": "vec",
+"pg": 5
+},
+"H92": {
+"hex": "#f26522",
+"name": "CLEAR ORANGE",
+"fin": "G",
+"eq": {
+"C": "49",
+"N": "92"
+},
+"how": "vec",
+"pg": 5
+},
+"H93": {
+"hex": "#00aeef",
+"name": "CLEAR BLUE",
+"fin": "G",
+"eq": {
+"C": "50",
+"N": "93"
+},
+"how": "vec",
+"pg": 5
+},
+"H94": {
+"hex": "#00a650",
+"name": "GLEAR GREEN",
+"fin": "G",
+"eq": {
+"C": "138",
+"N": "94"
+},
+"how": "vec",
+"pg": 5
+},
+"H95": {
+"hex": "#75675e",
+"name": "SMOKE GRAY",
+"fin": "G",
+"eq": {
+"C": "101",
+"N": "95"
+},
+"how": "vec",
+"pg": 5
+},
+"H96": {
+"hex": "#c7eafb",
+"name": "SMOKE BLUE",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H81": {
+"hex": "#6f5f3c",
+"name": "KHAKI J・UK・Ⅱ",
+"fin": "F",
+"eq": {
+"C": "55",
+"N": "81"
+},
+"how": "vec",
+"pg": 5
+},
+"H82": {
+"hex": "#949591",
+"name": "DARK GRAY(1)",
+"fin": "SG",
+"eq": {
+"C": "31",
+"N": "82"
+},
+"how": "vec",
+"pg": 5
+},
+"H83": {
+"hex": "#6d6e6b",
+"name": "DARK GRAY(2)",
+"fin": "SG",
+"eq": {
+"C": "32",
+"N": "83"
+},
+"how": "vec",
+"pg": 5
+},
+"H84": {
+"hex": "#4d3538",
+"name": "MAHOGANY",
+"fin": "SG",
+"eq": {
+"C": "42",
+"N": "84"
+},
+"how": "vec",
+"pg": 5
+},
+"H85": {
+"hex": "#b9b084",
+"name": "SAIL COLOR",
+"fin": "F",
+"eq": {
+"C": "45",
+"N": "85"
+},
+"how": "vec",
+"pg": 5
+},
+"H86": {
+"hex": "#da2128",
+"name": "RED MADDER",
+"fin": "G",
+"eq": {
+"C": "68",
+"N": "86"
+},
+"how": "vec",
+"pg": 5
+},
+"H87": {
+"hex": "#a64256",
+"name": "METALLIC RED",
+"fin": "M",
+"eq": {
+"C": "75",
+"N": "87"
+},
+"how": "vec",
+"pg": 5
+},
+"H88": {
+"hex": "#005a9e",
+"name": "METALLIC BLUE",
+"fin": "M",
+"eq": {
+"C": "76",
+"N": "88"
+},
+"how": "vec",
+"pg": 5
+},
+"H89": {
+"hex": "#009066",
+"name": "METALLIC GREEN",
+"fin": "M",
+"eq": {
+"C": "77",
+"N": "89"
+},
+"how": "vec",
+"pg": 5
+},
+"H90": {
+"hex": "#ed1c24",
+"name": "CLEAR RED",
+"fin": "G",
+"eq": {
+"C": "47",
+"N": "90"
+},
+"how": "vec",
+"pg": 5
+},
+"H71": {
+"hex": "#aa8a4b",
+"name": "MIDDLE STONE",
+"fin": "SG",
+"eq": {
+"C": "21",
+"N": "71"
+},
+"how": "vec",
+"pg": 5
+},
+"H72": {
+"hex": "#85744c",
+"name": "DARK EARTH",
+"fin": "SG",
+"eq": {
+"C": "22",
+"N": "72"
+},
+"how": "vec",
+"pg": 5
+},
+"H73": {
+"hex": "#4b604d",
+"name": "DARK GREEN",
+"fin": "SG",
+"eq": {
+"C": "23",
+"N": "73"
+},
+"how": "vec",
+"pg": 5
+},
+"H74": {
+"hex": "#cfdaaa",
+"name": "SKY(DUCK EGG GREEN)",
+"fin": "SG",
+"eq": {
+"C": "26"
+},
+"how": "vec",
+"pg": 5
+},
+"H75": {
+"hex": "#6e7e6c",
+"name": "DARK SEAGRAY",
+"fin": "SG",
+"eq": {
+"C": "25"
+},
+"how": "vec",
+"pg": 5
+},
+"H76": {
+"hex": "#80777e",
+"name": "BURNT IRON",
+"fin": "M",
+"eq": {
+"C": "61",
+"N": "76"
+},
+"how": "vec",
+"pg": 5
+},
+"H77": {
+"hex": "#231f20",
+"name": "TIRE BLACK",
+"fin": "F",
+"eq": {
+"C": "137",
+"N": "77"
+},
+"how": "vec",
+"pg": 5
+},
+"H78": {
+"hex": "#44503d",
+"name": "OLIVE DRAB(2)",
+"fin": "SG",
+"eq": {
+"C": "38",
+"N": "78"
+},
+"how": "vec",
+"pg": 5
+},
+"H79": {
+"hex": "#ba9765",
+"name": "SANDY YELLOW (DARK YELLOW)",
+"fin": "SG",
+"eq": {
+"C": "39",
+"N": "79"
+},
+"how": "vec",
+"pg": 5
+},
+"H80": {
+"hex": "#284f3e",
+"name": "KHAKI GREEN",
+"fin": "F",
+"eq": {
+"C": "54",
+"N": "80"
+},
+"how": "vec",
+"pg": 5
+},
+"H61": {
+"hex": "#65858f",
+"name": "IJN GRAY",
+"fin": "G",
+"eq": {
+"C": "35",
+"N": "61"
+},
+"how": "vec",
+"pg": 5
+},
+"H62": {
+"hex": "#769589",
+"name": "IJA GRAY",
+"fin": "SG",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H63": {
+"hex": "#006563",
+"name": "METALLIC BLUE GREEN",
+"fin": "M",
+"eq": {
+"C": "57",
+"N": "63"
+},
+"how": "vec",
+"pg": 5
+},
+"H64": {
+"hex": "#3a4238",
+"name": "RLM71 DARK GREEN",
+"fin": "SG",
+"eq": {
+"C": "17"
+},
+"how": "vec",
+"pg": 5
+},
+"H65": {
+"hex": "#363639",
+"name": "RLM70 BLACK GREEN",
+"fin": "SG",
+"eq": {
+"C": "18"
+},
+"how": "vec",
+"pg": 5
+},
+"H66": {
+"hex": "#a68352",
+"name": "RLM79 SANDY BROWN",
+"fin": "SG",
+"eq": {
+"C": "119",
+"N": "66"
+},
+"how": "vec",
+"pg": 5
+},
+"H67": {
+"hex": "#73adb6",
+"name": "RLM65 LIGHT BLUE",
+"fin": "SG",
+"eq": {
+"C": "115",
+"N": "67"
+},
+"how": "vec",
+"pg": 5
+},
+"H68": {
+"hex": "#4d4d4f",
+"name": "RLM74 DARK GRAY",
+"fin": "SG",
+"eq": {
+"C": "36",
+"N": "68"
+},
+"how": "vec",
+"pg": 5
+},
+"H69": {
+"hex": "#636466",
+"name": "RLM75 GRAY",
+"fin": "SG",
+"eq": {
+"C": "37",
+"N": "69"
+},
+"how": "vec",
+"pg": 5
+},
+"H70": {
+"hex": "#828065",
+"name": "RLM02 GRAY",
+"fin": "SG",
+"eq": {
+"C": "60",
+"N": "70"
+},
+"how": "vec",
+"pg": 5
+},
+"H51": {
+"hex": "#b4bbbf",
+"name": "LIGHT ULL GRAY",
+"fin": "G",
+"eq": {
+"C": "11",
+"N": "51"
+},
+"how": "vec",
+"pg": 5
+},
+"H52": {
+"hex": "#5f552e",
+"name": "OLIVE DRAB(1)",
+"fin": "SG",
+"eq": {
+"C": "12",
+"N": "52"
+},
+"how": "vec",
+"pg": 5
+},
+"H53": {
+"hex": "#5b6b78",
+"name": "NEUTRAL GRAY",
+"fin": "SG",
+"eq": {
+"C": "13",
+"N": "22"
+},
+"how": "vec",
+"pg": 5
+},
+"H54": {
+"hex": "#234f5b",
+"name": "NAVY BLUE",
+"fin": "SG",
+"eq": {
+"C": "14",
+"N": "54"
+},
+"how": "vec",
+"pg": 5
+},
+"H55": {
+"hex": "#231f20",
+"name": "MIDNIGHT BLUE",
+"fin": "G",
+"eq": {
+"C": "71",
+"N": "55"
+},
+"how": "vec",
+"pg": 5
+},
+"H56": {
+"hex": "#2d5562",
+"name": "INTERMEDIATE BLUE",
+"fin": "SG",
+"eq": {
+"C": "72",
+"N": "56"
+},
+"how": "vec",
+"pg": 5
+},
+"H57": {
+"hex": "#729998",
+"name": "AIRCRAFT GRAY",
+"fin": "G",
+"eq": {
+"C": "73",
+"N": "57"
+},
+"how": "vec",
+"pg": 5
+},
+"H58": {
+"hex": "#b2a335",
+"name": "INTERIOR GREEN",
+"fin": "SG",
+"eq": {
+"C": "27",
+"N": "58"
+},
+"how": "vec",
+"pg": 5
+},
+"H59": {
+"hex": "#003920",
+"name": "IJN GREEN",
+"fin": "G",
+"eq": {
+"C": "15"
+},
+"how": "vec",
+"pg": 5
+},
+"H60": {
+"hex": "#1a5a40",
+"name": "IJA GREEN",
+"fin": "SG",
+"eq": {
+"C": "16",
+"N": "60"
+},
+"how": "vec",
+"pg": 5
+},
+"H41": {
+"hex": "#99d4c0",
+"name": "PALE GREEN",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H42": {
+"hex": "#3d6c89",
+"name": "BLUE GRAY",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H43": {
+"hex": "#c9252b",
+"name": "WINE RED",
+"fin": "G",
+"eq": {
+"C": "100",
+"N": "43"
+},
+"how": "vec",
+"pg": 5
+},
+"H44": {
+"hex": "#e3ac7c",
+"name": "FLESH",
+"fin": "SG",
+"eq": {
+"C": "51",
+"N": "44"
+},
+"how": "vec",
+"pg": 5
+},
+"H45": {
+"hex": "#00c0f3",
+"name": "LIGHT BLUE",
+"fin": "G",
+"eq": {
+"N": "45"
+},
+"how": "vec",
+"pg": 5
+},
+"H46": {
+"hex": "#00ac5b",
+"name": "EMERALD REEN",
+"fin": "G",
+"eq": {
+"N": "46"
+},
+"how": "vec",
+"pg": 5
+},
+"H47": {
+"hex": "#743237",
+"name": "P・T RED BROWN",
+"fin": "G",
+"eq": {
+"C": "41",
+"N": "47"
+},
+"how": "vec",
+"pg": 5
+},
+"H48": {
+"hex": "#405651",
+"name": "P・T FIELD GRAY(2)",
+"fin": "G",
+"eq": {
+"C": "52"
+},
+"how": "vec",
+"pg": 5
+},
+"H49": {
+"hex": "#6f85c2",
+"name": "VIOLET",
+"fin": "G",
+"eq": {
+"N": "49"
+},
+"how": "vec",
+"pg": 5
+},
+"H50": {
+"hex": "#83ae74",
+"name": "LIME GREEN",
+"fin": "G",
+"eq": {
+"N": "50"
+},
+"how": "vec",
+"pg": 5
+},
+"H31": {
+"hex": "#e3f2e7",
+"name": "WHITE GREEN",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H32": {
+"hex": "#2f4248",
+"name": "P・T FIELD GRAY(1)",
+"fin": "G",
+"eq": {
+"C": "40",
+"N": "32"
+},
+"how": "vec",
+"pg": 5
+},
+"H33": {
+"hex": "#853035",
+"name": "RUSSET",
+"fin": "G",
+"eq": {
+"C": "81",
+"N": "33"
+},
+"how": "vec",
+"pg": 5
+},
+"H34": {
+"hex": "#e4a024",
+"name": "CREAM YELLOW",
+"fin": "G",
+"eq": {
+"N": "34"
+},
+"how": "vec",
+"pg": 5
+},
+"H35": {
+"hex": "#2e3092",
+"name": "COBALT BLUE",
+"fin": "G",
+"eq": {
+"C": "80",
+"N": "35"
+},
+"how": "vec",
+"pg": 5
+},
+"H36": {
+"hex": "#44503d",
+"name": "DARK GREEN",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H37": {
+"hex": "#71513a",
+"name": "WOOD BROWN",
+"fin": "G",
+"eq": {
+"C": "43",
+"N": "37"
+},
+"how": "vec",
+"pg": 5
+},
+"H38": {
+"hex": "#4c3540",
+"name": "STEEL RED",
+"fin": "M",
+"eq": {
+"N": "38"
+},
+"how": "vec",
+"pg": 5
+},
+"H39": {
+"hex": "#483087",
+"name": "PURPLE",
+"fin": "G",
+"eq": {
+"C": "67",
+"N": "39"
+},
+"how": "vec",
+"pg": 5
+},
+"H40": {
+"hex": "#ffffff",
+"name": "FLAT BASE",
+"fin": "",
+"eq": {
+"C": "30",
+"N": "40"
+},
+"how": "vec",
+"pg": 5
+},
+"H21": {
+"hex": "#f6f3ee",
+"name": "OFF WHITE",
+"fin": "G",
+"eq": {
+"C": "69",
+"N": "21"
+},
+"how": "vec",
+"pg": 5
+},
+"H22": {
+"hex": "#5b6b78",
+"name": "GRAY",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H23": {
+"hex": "#ed1c24",
+"name": "SHINE RED",
+"fin": "G",
+"eq": {
+"C": "79",
+"N": "23"
+},
+"how": "vec",
+"pg": 5
+},
+"H24": {
+"hex": "#f47920",
+"name": "ORANGE YELLOW",
+"fin": "G",
+"eq": {
+"C": "58",
+"N": "24"
+},
+"how": "vec",
+"pg": 5
+},
+"H25": {
+"hex": "#0095da",
+"name": "SKY BLUE",
+"fin": "G",
+"eq": {
+"C": "34",
+"N": "25"
+},
+"how": "vec",
+"pg": 5
+},
+"H26": {
+"hex": "#00a650",
+"name": "BRIGHT GREEN",
+"fin": "G",
+"eq": {
+"C": "66",
+"N": "26"
+},
+"how": "vec",
+"pg": 5
+},
+"H27": {
+"hex": "#c4a26e",
+"name": "TAN",
+"fin": "G",
+"eq": {
+"C": "44",
+"N": "27"
+},
+"how": "vec",
+"pg": 5
+},
+"H28": {
+"hex": "#231f20",
+"name": "METAL BLACK",
+"fin": "M",
+"eq": {
+"C": "78",
+"N": "28"
+},
+"how": "vec",
+"pg": 5
+},
+"H29": {
+"hex": "#f15a4e",
+"name": "SALMON PINK",
+"fin": "G",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H30": {
+"hex": "#ffffff",
+"name": "CLEAR",
+"fin": "G",
+"eq": {
+"C": "46",
+"N": "30"
+},
+"how": "vec",
+"pg": 5
+},
+"H11": {
+"hex": "#ffffff",
+"name": "FLAT WHITE",
+"fin": "F",
+"eq": {
+"C": "62",
+"N": "11"
+},
+"how": "vec",
+"pg": 5
+},
+"H12": {
+"hex": "#231f20",
+"name": "FLAT BLACK",
+"fin": "F",
+"eq": {
+"C": "33",
+"N": "12"
+},
+"how": "vec",
+"pg": 5
+},
+"H13": {
+"hex": "#da2128",
+"name": "FLAT RED",
+"fin": "F",
+"eq": {
+"N": "13"
+},
+"how": "vec",
+"pg": 5
+},
+"H14": {
+"hex": "#ef4023",
+"name": "ORANGE",
+"fin": "G",
+"eq": {
+"C": "59",
+"N": "14"
+},
+"how": "vec",
+"pg": 5
+},
+"H15": {
+"hex": "#074ea2",
+"name": "BRIGHT BLUE",
+"fin": "G",
+"eq": {
+"C": "65",
+"N": "15"
+},
+"how": "vec",
+"pg": 5
+},
+"H16": {
+"hex": "#2aa44a",
+"name": "YELLOW GREEN",
+"fin": "G",
+"eq": {
+"C": "64",
+"N": "16"
+},
+"how": "vec",
+"pg": 5
+},
+"H17": {
+"hex": "#613438",
+"name": "COCOA BROWN",
+"fin": "G",
+"eq": {
+"C": "29",
+"N": "17"
+},
+"how": "vec",
+"pg": 5
+},
+"H18": {
+"hex": "#231f20",
+"name": "STEEL",
+"fin": "M",
+"eq": {
+"C": "28",
+"N": "18"
+},
+"how": "vec",
+"pg": 5
+},
+"H19": {
+"hex": "#f17298",
+"name": "PINK",
+"fin": "G",
+"eq": {
+"C": "63",
+"N": "19"
+},
+"how": "vec",
+"pg": 5
+},
+"H20": {
+"hex": "#ffffff",
+"name": "FLAT CLEAR",
+"fin": "F",
+"eq": {
+"C": "182",
+"N": "20"
+},
+"how": "vec",
+"pg": 5
+},
+"H405": {
+"hex": "#4b604d",
+"name": "OLIVE GREEN",
+"fin": "F",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H406": {
+"hex": "#573438",
+"name": "CHOCOLATE BROWN",
+"fin": "F",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H413": {
+"hex": "#faa619",
+"name": "RLM04 YELLOW",
+"fin": "SG",
+"eq": {
+"C": "113"
+},
+"how": "vec",
+"pg": 5
+},
+"H414": {
+"hex": "#c9234a",
+"name": "RLM23 RED",
+"fin": "SG",
+"eq": {
+"C": "114"
+},
+"how": "vec",
+"pg": 5
+},
+"H335": {
+"hex": "#46645e",
+"name": "MEDIUM SEAGRAY BS381C/637",
+"fin": "SG",
+"eq": {
+"C": "335"
+},
+"how": "vec",
+"pg": 5
+},
+"H336": {
+"hex": "#58875b",
+"name": "HEMP BS4800/10B21",
+"fin": "SG",
+"eq": {
+"C": "336"
+},
+"how": "vec",
+"pg": 5
+},
+"H337": {
+"hex": "#287463",
+"name": "GRAYISH BLUE F S35237",
+"fin": "SG",
+"eq": {
+"C": "337"
+},
+"how": "vec",
+"pg": 5
+},
+"H338": {
+"hex": "#b4c8c0",
+"name": "LIGHT GRAY FS36495",
+"fin": "SG",
+"eq": {
+"C": "338"
+},
+"how": "vec",
+"pg": 5
+},
+"H339": {
+"hex": "#333d40",
+"name": "ENGINE GRAY FS16081",
+"fin": "G",
+"eq": {
+"C": "339"
+},
+"how": "vec",
+"pg": 5
+},
+"H340": {
+"hex": "#2c493f",
+"name": "FIELD GREEN FS34097",
+"fin": "SG",
+"eq": {
+"C": "340"
+},
+"how": "vec",
+"pg": 5
+},
+"H401": {
+"hex": "#2f4248",
+"name": "DARK GRAY",
+"fin": "F",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H402": {
+"hex": "#ba9765",
+"name": "GREEN BROWN",
+"fin": "F",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H403": {
+"hex": "#c6aa55",
+"name": "DARK YELLOW",
+"fin": "F",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H404": {
+"hex": "#9d8145",
+"name": "KHAKI BROWN",
+"fin": "F",
+"eq": {},
+"how": "vec",
+"pg": 5
+},
+"H325": {
+"hex": "#a1b5a3",
+"name": "GRAY FS26440",
+"fin": "SG",
+"eq": {
+"C": "325"
+},
+"how": "vec",
+"pg": 5
+},
+"H326": {
+"hex": "#363639",
+"name": "BLUE FS15044",
+"fin": "G",
+"eq": {
+"C": "326"
+},
+"how": "vec",
+"pg": 5
+},
+"H327": {
+"hex": "#a22d32",
+"name": "RED FS11136",
+"fin": "G",
+"eq": {
+"C": "327"
+},
+"how": "vec",
+"pg": 5
+},
+"H328": {
+"hex": "#353549",
+"name": "BLUE FS15050",
+"fin": "G",
+"eq": {
+"C": "328"
+},
+"how": "vec",
+"pg": 5
+},
+"H329": {
+"hex": "#faa21a",
+"name": "YELLOW F S13538",
+"fin": "G",
+"eq": {
+"C": "329"
+},
+"how": "vec",
+"pg": 5
+},
+"H330": {
+"hex": "#333e3d",
+"name": "DARK GREEN BS381C/641",
+"fin": "SG",
+"eq": {
+"C": "330"
+},
+"how": "vec",
+"pg": 5
+},
+"H331": {
+"hex": "#2c464a",
+"name": "DARK SEAGRAY BS381C/638",
+"fin": "SG",
+"eq": {
+"C": "331"
+},
+"how": "vec",
+"pg": 5
+},
+"H332": {
+"hex": "#5f918e",
+"name": "LIGHT AIRCRAFT GRAY BS381C/627",
+"fin": "SG",
+"eq": {
+"C": "332"
+},
+"how": "vec",
+"pg": 5
+},
+"H333": {
+"hex": "#2d454c",
+"name": "EXTRA DARK SEAGRAY BS381C/640",
+"fin": "SG",
+"eq": {
+"C": "333"
+},
+"how": "vec",
+"pg": 5
+},
+"H334": {
+"hex": "#52929b",
+"name": "BARLEY GRAY BS4800/18B21",
+"fin": "SG",
+"eq": {
+"C": "334"
+},
+"how": "vec",
+"pg": 5
+},
+"H301": {
+"hex": "#3c424c",
+"name": "GRAY FS36081",
+"fin": "SG",
+"eq": {
+"C": "301"
+},
+"how": "vec",
+"pg": 5
+},
+"H302": {
+"hex": "#3b5c59",
+"name": "GREEN FS34092",
+"fin": "SG",
+"eq": {
+"C": "302"
+},
+"how": "vec",
+"pg": 5
+},
+"H303": {
+"hex": "#54645a",
+"name": "GREEN FS34102",
+"fin": "SG",
+"eq": {
+"C": "303"
+},
+"how": "vec",
+"pg": 5
+},
+"H304": {
+"hex": "#49433b",
+"name": "OLIVE DRAB FS34087",
+"fin": "SG",
+"eq": {
+"C": "304"
+},
+"how": "vec",
+"pg": 5
+},
+"H416": {
+"hex": "#333132",
+"name": "RLM66 BLACK GRAY",
+"fin": "SG",
+"eq": {
+"C": "116"
+},
+"how": "vec",
+"pg": 5
+},
+"H417": {
+"hex": "#b6d4db",
+"name": "RLM76 LIGHT BLUE",
+"fin": "SG",
+"eq": {
+"C": "117"
+},
+"how": "vec",
+"pg": 5
+},
+"H423": {
+"hex": "#346756",
+"name": "RLM83 DARK GREEN",
+"fin": "SG",
+"eq": {
+"C": "123"
+},
+"how": "vec",
+"pg": 6
+},
+"H418": {
+"hex": "#6ba6bd",
+"name": "RLM78 LIGHT BLUE",
+"fin": "SG",
+"eq": {
+"C": "118"
+},
+"how": "vec",
+"pg": 6
+},
+"H420": {
+"hex": "#595d3e",
+"name": "RLM80 OLIVE GREEN",
+"fin": "SG",
+"eq": {
+"C": "120"
+},
+"how": "vec",
+"pg": 6
+},
+"H421": {
+"hex": "#575d52",
+"name": "RLM81 BROWN VIOLET",
+"fin": "SG",
+"eq": {
+"C": "121"
+},
+"how": "vec",
+"pg": 6
+},
+"H422": {
+"hex": "#517542",
+"name": "RLM82 LIGHT GREEN",
+"fin": "SG",
+"eq": {
+"C": "122"
+},
+"how": "vec",
+"pg": 6
+},
+"H511": {
+"hex": "#4d5e36",
+"name": "RUSSIAN GREEN \"4BO\"",
+"fin": "M",
+"eq": {
+"C": "511"
+},
+"how": "vec",
+"pg": 6
+},
+"H512": {
+"hex": "#5f6237",
+"name": "RUSSIAN GREEN \"4BO\" 1947-",
+"fin": "M",
+"eq": {
+"C": "512"
+},
+"how": "vec",
+"pg": 6
+},
+"H513": {
+"hex": "#3b4c5a",
+"name": "DARK GRAY \"DUNKEL GRAU\"",
+"fin": "M",
+"eq": {
+"C": "513"
+},
+"how": "vec",
+"pg": 6
+},
+"H514": {
+"hex": "#4b6d79",
+"name": "GRAY \"GRAU\"",
+"fin": "M",
+"eq": {
+"C": "514"
+},
+"how": "vec",
+"pg": 6
+},
+"H515": {
+"hex": "#54767f",
+"name": "FADED GRAY \"BLASSGRAU\"",
+"fin": "M",
+"eq": {
+"C": "515"
+},
+"how": "vec",
+"pg": 6
+},
+"CV01": {
+"hex": "#b84e3a",
+"name": "VELVET RED",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CV02": {
+"hex": "#105a8c",
+"name": "VELVET BLUE",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CV03": {
+"hex": "#1d846f",
+"name": "VELVET GREEN",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CA01": {
+"hex": "#383a3a",
+"name": "GLAY TONE 1",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CA02": {
+"hex": "#6c6d6d",
+"name": "GLAY TONE",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CA03": {
+"hex": "#a8a8a8",
+"name": "GLAY TONE 3",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CA04": {
+"hex": "#e5e5e5",
+"name": "GLAY TONE 4",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CA05": {
+"hex": "#5a504f",
+"name": "CARBON GLAY",
+"fin": "SG",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"UM01": {
+"hex": "#a3a4a4",
+"name": "ULTRA SILVER ULTRA This",
+"fin": "ULTRA ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"UM02": {
+"hex": "#d8ae00",
+"name": "ULTRA GOLD This is a series that",
+"fin": "ULTRA ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CRE01": {
+"hex": "#752a2d",
+"name": "recommended to coat CRANBERRY RED PEARL CERULEAN",
+"fin": "PA",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CRE02": {
+"hex": "#27b7bc",
+"name": "coat with a clear gloss CERULEAN BLUE BRITISH",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CRE03": {
+"hex": "#324a3c",
+"name": "gloss after painting. BRITISH GREEN",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM212": {
+"hex": "#e4e5e5",
+"name": "Mr. Color. The first SUPER MATT ALUMINUM",
+"fin": "SUPER MATT ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM206": {
+"hex": "#dddddd",
+"name": "SM SUPER CHROME SILVER",
+"fin": "SUPER CHROME ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM211": {
+"hex": "#e3ac10",
+"name": "released by Mr. Color. SUPER SUPER RED GOLD",
+"fin": "SUPER RED ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM205": {
+"hex": "#e4e2e3",
+"name": "SM SUPER CHROME SM SUPER TITANIUM",
+"fin": "SUPER TITANIUM ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM210": {
+"hex": "#e1b1af",
+"name": "were previously released SUPER SUPER PINK GOLD",
+"fin": "SUPER PINK ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM204": {
+"hex": "#d3d3d4",
+"name": "SM SUPER SM SUPER STAINLESS",
+"fin": "SUPER STAINLESS ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM203": {
+"hex": "#cbcccc",
+"name": "SM SUPER SUPER IRON SM",
+"fin": "SUPER ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM209": {
+"hex": "#d27456",
+"name": "the colors that were SUPER SUPER COPPER",
+"fin": "SUPER COPPER ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM202": {
+"hex": "#d5ba78",
+"name": "SUPER SM SUPER GOLD SM",
+"fin": "SUPER ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM208": {
+"hex": "#e4e5e5",
+"name": "releases some of the colors SUPER SUPER DURALUMIN",
+"fin": "SUPER DURALUMIN ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM201": {
+"hex": "#dddddd",
+"name": "SUPER SM SUPER FINE SILVER SM",
+"fin": "SUPER FINE ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"SM207": {
+"hex": "#e7c304",
+"name": "that revives and releases SUPER SUPER RICH GOLD",
+"fin": "SUPER RICH ME",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CR1": {
+"hex": "#00a0e8",
+"name": "CYAN MAGENTA",
+"fin": "CYAN G",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CR2": {
+"hex": "#e4007e",
+"name": "MAGENTA YELLOW",
+"fin": "MAGENTA G",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"CR3": {
+"hex": "#fff000",
+"name": "SM YELLOW",
+"fin": "YELLOW G",
+"eq": {},
+"how": "px",
+"pg": 1
+},
+"GX1": {
+"hex": "#ffffff",
+"name": "GX COOL WHITE",
+"fin": "G COOL WHITE",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX5": {
+"hex": "#004da1",
+"name": "SUSIE BLUE",
+"fin": "G SUSIE",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX4": {
+"hex": "#ffe100",
+"name": "CHIARA YELLOW",
+"fin": "G CHIARA",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX3": {
+"hex": "#e50012",
+"name": "GX HARMANN RED",
+"fin": "G HARMANN",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX2": {
+"hex": "#221815",
+"name": "GX UENO BLACK",
+"fin": "G UENO BLACK",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX6": {
+"hex": "#006730",
+"name": "MORRIE GREEN",
+"fin": "G MORRIE",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX100": {
+"hex": "#ffffff",
+"name": "SUPER CLEAR Ⅲ",
+"fin": "G SUPER",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX113": {
+"hex": "#dcdcdd",
+"name": "water-based paints. SUPER CLEARⅢ UV CUT MATT",
+"fin": "SUPER M",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX112": {
+"hex": "#dcdcdd",
+"name": "used over water-based SUPER CLEARⅢ UV CUT GLOSS",
+"fin": "SUPER G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX114": {
+"hex": "#dcdcdd",
+"name": "SUPER SMOOTH CLEAR 〈MATT〉",
+"fin": "SUPER M",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"LAC101": {
+"hex": "#221815",
+"name": "ALUMITE BLACK PARKER LAC LAC",
+"fin": "ALUMITE",
+"eq": {},
+"how": "px",
+"pg": 3
+},
+"LAC102": {
+"hex": "#574b45",
+"name": "PARKER GUN METALLIC STAINLESS LAC LAC",
+"fin": "PARKER",
+"eq": {},
+"how": "px",
+"pg": 3
+},
+"LAC103": {
+"hex": "#b4b5b5",
+"name": "STAINLESS SILVER LAC",
+"fin": "STAINLESS",
+"eq": {},
+"how": "px",
+"pg": 3
+},
+"LAC104": {
+"hex": "#002544",
+"name": "BLUED GUN METALLIC FLAT",
+"fin": "BLUED GUN",
+"eq": {},
+"how": "px",
+"pg": 3
+},
+"LAC105": {
+"hex": "#908143",
+"name": "FLAT DARK EARTH 1 FLAT",
+"fin": "FLAT DARK",
+"eq": {},
+"how": "px",
+"pg": 3
+},
+"LAC106": {
+"hex": "#896f50",
+"name": "FLAT DARK EARTH",
+"fin": "FLAT DARK",
+"eq": {},
+"how": "px",
+"pg": 3
+},
+"XGC03": {
+"hex": "#88a170",
+"name": "STANDARD BATTLESHIP GREEN",
+"fin": "FREE PLANETS",
+"eq": {},
+"how": "px",
+"pg": 3
+},
+"XGC02": {
+"hex": "#307e89",
+"name": "STANDARD",
+"fin": "HYPERION",
+"eq": {},
+"how": "px",
+"pg": 3
+},
+"XGC01": {
+"hex": "#e9e9e7",
+"name": "",
+"fin": "BRUNHILD",
+"eq": {},
+"how": "px",
+"pg": 3
+},
+"CL104": {
+"hex": "#e799c0",
+"name": "PINK PURPLE 10㎖ CL",
+"fin": "PINK PURPLE G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL103": {
+"hex": "#3c3c3c",
+"name": "BLACK HAIR 10㎖ CL",
+"fin": "BLACK G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL102": {
+"hex": "#c4522a",
+"name": "COPPER BROWN 10㎖ CL",
+"fin": "COPPER G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL101": {
+"hex": "#f5f298",
+"name": "BLONDE 10㎖ CL",
+"fin": "BLONDE G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL105": {
+"hex": "#c89fc8",
+"name": "LILACK 10㎖ ICY CL",
+"fin": "LILACK G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL106": {
+"hex": "#ffffff",
+"name": "ICY WHITE10㎖",
+"fin": "ICY WHITE10㎖ G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL107": {
+"hex": "#aaa691",
+"name": "ラスキウス・デコ FLAXEN 10㎖",
+"fin": "FLAXEN G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL108": {
+"hex": "#009ead",
+"name": "PALE BLUE-GREEN 10㎖",
+"fin": "PALE BLUE-GREEN G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL109": {
+"hex": "#9bca60",
+"name": "LIME GREEN 10㎖",
+"fin": "LIME GREEN G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL110": {
+"hex": "#e62b63",
+"name": "SCARLET 10㎖",
+"fin": "SCARLET G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL111": {
+"hex": "#6dc2ed",
+"name": "AZURE 10㎖",
+"fin": "AZURE G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL01": {
+"hex": "#fad7bd",
+"name": "WHITE PEACH 18㎖ CL",
+"fin": "WHITE G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL02": {
+"hex": "#a87f71",
+"name": "COCOA MILK 18㎖ CL",
+"fin": "COCOA G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL03": {
+"hex": "#fadad3",
+"name": "CLEAR PALE RED 10㎖ CL",
+"fin": "CLEAR G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL04": {
+"hex": "#fbdab2",
+"name": "CLEAR PALE ORANGE 10㎖",
+"fin": "CLEAR PALE G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL05": {
+"hex": "#f6b47f",
+"name": "CLEAR PALE BROWN 10㎖",
+"fin": "CLEAR PALE G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL06": {
+"hex": "#ffffff",
+"name": "CLEAR WHITE 18㎖",
+"fin": "CLEAR （光沢）",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL07": {
+"hex": "#f6bbb3",
+"name": "CL ROSY PEACH 18㎖",
+"fin": "ROSY PEACH G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL08": {
+"hex": "#fefcf7",
+"name": "CL NUTS WHITE 18㎖",
+"fin": "NUTS WHITE G",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"CL09": {
+"hex": "#ffffff",
+"name": "CL SMOOTH PEARL COAT 18㎖",
+"fin": "SMOOTH （パール）",
+"eq": {},
+"how": "px",
+"pg": 4
+},
+"HSM01": {
+"hex": "#bdbfc1",
+"name": "",
+"fin": "SUPER FINE",
+"eq": {},
+"how": "px",
+"pg": 6
+},
+"HSM02": {
+"hex": "#f4ca41",
+"name": "",
+"fin": "SUPER FINE",
+"eq": {},
+"how": "px",
+"pg": 6
+},
+"HCR1": {
+"hex": "#00a0e8",
+"name": "CYAN MAGENTA",
+"fin": "CYAN G",
+"eq": {},
+"how": "px",
+"pg": 6
+},
+"HCR2": {
+"hex": "#e4007e",
+"name": "MAGENTA YELLOW",
+"fin": "MAGENTA G",
+"eq": {},
+"how": "px",
+"pg": 6
+},
+"HCR3": {
+"hex": "#fff000",
+"name": "YELLOW",
+"fin": "YELLOW G",
+"eq": {},
+"how": "px",
+"pg": 6
+},
+"GX202": {
+"hex": "#d65c58",
+"name": "GX METAL RED",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX207": {
+"hex": "#7c58a1",
+"name": "GX METAL VIOLET",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX206": {
+"hex": "#a377a4",
+"name": "GX METAL PURPLE",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX205": {
+"hex": "#35aba4",
+"name": "GX METAL GREEN",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX204": {
+"hex": "#347cbf",
+"name": "GX METAL BLUE",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX203": {
+"hex": "#b3a845",
+"name": "GX METAL YELLOW",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX212": {
+"hex": "#a75c5e",
+"name": "GX METAL PEACH",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX211": {
+"hex": "#8f9d6d",
+"name": "GX METAL YELLOW GREEN",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX209": {
+"hex": "#bb9360",
+"name": "GX RED GOLD",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX208": {
+"hex": "#b4b4b3",
+"name": "GX ROUGH SILVER",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX217": {
+"hex": "#b7974e",
+"name": "GX ROUGH GOLD",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX218": {
+"hex": "#524a44",
+"name": "ＧＸグラファイトブラック",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX216": {
+"hex": "#234076",
+"name": "GX METAL DARK BLUE",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX215": {
+"hex": "#702932",
+"name": "GX METAL BLOODY RED",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX214": {
+"hex": "#7b8199",
+"name": "GX ICE SILVER",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX213": {
+"hex": "#a4a0ae",
+"name": "GX WHITE SILVER",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX201": {
+"hex": "#615f63",
+"name": "GX METAL BLACK",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX101": {
+"hex": "#646e80",
+"name": "GX CLEAR BLACK",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX102": {
+"hex": "#b12c2e",
+"name": "GX DEEP CLEAR RED",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX103": {
+"hex": "#0067af",
+"name": "GX DEEP CLEAR BLUE",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX104": {
+"hex": "#01a04b",
+"name": "GX CLEAR GREEN",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX105": {
+"hex": "#d9418d",
+"name": "GX CLEAR PINK",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX106": {
+"hex": "#e25c10",
+"name": "GX CLEAR ORANGE",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX107": {
+"hex": "#5f4f99",
+"name": "GX CLEAR PURPLE",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX110": {
+"hex": "#d7d6d3",
+"name": "GX CLEAR SILVER",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX109": {
+"hex": "#ba873a",
+"name": "GX CLEAR BROWN",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX108": {
+"hex": "#3c2a69",
+"name": "GX CLEAR VIOLET",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX111": {
+"hex": "#d3bc85",
+"name": "GX CLEAR GOLD",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX121": {
+"hex": "#810000",
+"name": "ＧＸクリアルージュ",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX122": {
+"hex": "#008276",
+"name": "ＧＸクリアピーコックグリーン",
+"fin": "G",
+"eq": {},
+"how": "px",
+"pg": 2
+},
+"GX210": {
+"hex": "#b29858",
+"name": "GX BLUE GOLD",
+"fin": "ME",
+"eq": {},
+"how": "px",
+"pg": 2
+}
+}

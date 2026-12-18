@@ -25,14 +25,14 @@ Mọi lọ đã pha sẵn với thinner tỷ lệ 1:2. Không đưa lời khuyê
 ## Cách tính
 1. Có repo `wolkegeist/color-mixing-pro-max` hoặc thư mục `/mnt/project-files/mr-color-mixer/`: chạy `node cli.js <MÃ hoặc #hex> <số màu tối đa 2-4> [paints.json]`. paints.json là mảng `{id, brand, name, hex, kind, strength}` với kind = solid | metal | pearl | clear.
 2. Không có: gửi Ky link công cụ https://claude.ai/artifact/BWFDHKGZhXMB5EzQ1WaZzi.
-3. Mã màu Mr. Color: ưu tiên số đo paint-vault.com (https://www.paint-vault.com/conversion/gaianotes-to-mr-hobby), sau đó bộ dữ liệu samec/misturador; khi có hai nguồn thì nêu cả hai và độ lệch.
+3. Màu của mã: lấy theo Mr. Hobby Catalogue 2024-2025 (data.js, src "cat"); mã không có trong catalogue thì dùng paint-vault.com, rồi samec/misturador. Khi hai nguồn khác nhau thì nêu cả hai và độ lệch. Mã C và mã H là hai màu riêng: C29 là Hull Red, H29 là Salmon Pink; tương đương của C29 là H17 Cocoa Brown.
 4. Quy tắc: màu đích đặc chỉ pha từ sơn đặc; màu đích kim loại, ngọc trai, clear phải có ít nhất một lọ cùng loại. Mô hình phổ 36 dải (Burns LHTSS) + Kubelka-Munk, độ lệch CIEDE2000.
 
 ## Công thức hướng dẫn Gunpla (mã + %)
 - Không giới hạn số màu trong công thức.
-- Mã H (Aqueous Hobby Color) đổi sang mã C theo bảng quy đổi mech9 (https://www.mech9.com/p/mr-color-paint-conversion-table.html), ví dụ H24 → C58, H12 → C33, H59 → C15. H không có trong bảng thì lấy C gần nhất theo ΔE.
-- Màu đích = hỗn hợp Kubelka-Munk của các màu C theo đúng %; sau đó tìm công thức từ sơn của Ky như bình thường.
-- Trả lời kèm bảng: mã hướng dẫn → mã C, % và ΔE giữa H và C.
+- Mỗi mã (H, C, GX…) dùng đúng màu của chính nó trong catalogue, không đổi H sang C.
+- Màu đích = hỗn hợp Kubelka-Munk của các mã theo đúng %; sau đó tìm công thức từ sơn của Ky như bình thường.
+- Trả lời kèm bảng: mã, %, màu catalogue, và mã tương đương (C ↔ H theo catalogue, thiếu thì theo bảng mech9) chỉ để tham khảo.
 
 ## Trả lời
 - Công thức tốt nhất trước: từng lọ với phần, giọt (mặc định tổng 40) và ml (mặc định tổng 10).

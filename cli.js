@@ -14,7 +14,7 @@ const DEF = [
   ].map(([id,brand,name,hex,kind='solid'])=>({id,brand,name,hex,kind,strength:1}));
 const [arg = 'C13', maxN = '3', file] = process.argv.slice(2);
 const paints = file ? JSON.parse(require('fs').readFileSync(file, 'utf8')) : DEF;
-const c = /^#/.test(arg) ? { c: 'custom', en: arg, h: arg, k: 'solid' } : window.MR_COLORS.find(x => x.c.toUpperCase() === arg.toUpperCase());
+const c = /^#/.test(arg) ? { c: 'custom', en: arg, h: arg, k: 'solid' } : [...window.MR_COLORS, ...window.H_COLORS].find(x => x.c.toUpperCase() === arg.toUpperCase());
 if (!c) { console.error('Unknown code', arg); process.exit(1); }
 // Solid targets use solid paints only; metal/pearl/clear targets must include one paint of that kind.
 const kind = p => p.kind || 'solid';

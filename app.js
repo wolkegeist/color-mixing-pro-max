@@ -54,29 +54,25 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 
 const KIND = { metal: 'kim loại', pearl: 'ngọc trai', clear: 'trong suốt', fluo: 'huỳnh quang', base: 'phụ gia mờ' };
 
-const HC = window.H_COLORS || [];
-const findC = code => COLORS.find(c => c.c.toUpperCase() === code);
+// Aqueous Hobby Color (H) sits in the same catalogue as Mr. Color: typing H29 shows H29's own swatch.
+const HC = (window.H_COLORS || []).map(h => ({ ...h, jp: '', s: 'Aqueous Hobby Color (H)' }));
+const ALL = [...COLORS, ...HC];
+const findAny = code => ALL.find(c => c.c.toUpperCase() === code);
 // "H1 50% + H3 30% + H24 20%", "C1:70 C3:30", "H1 2 H3 1" → [{code, part}]
 function parseRecipe(raw) {
   const items = [...raw.toUpperCase().matchAll(/\b([A-Z]{1,4}\d{1,4})\b\s*[:x×*=]?\s*(\d+(?:[.,]\d+)?)?\s*%?/g)].map(m => ({ code: m[1], part: m[2] ? parseFloat(m[2].replace(',', '.')) : 1 }));
   return items.length ? items : null;
 }
-// Resolve a code to a Mr. Color (C) entry; H codes go through mech9's table, else the nearest C by ΔE.
-function toC(code) {
-  const c = findC(code);
-  if (c) return { from: code, c, how: '' };
-  const h = HC.find(x => x.c === code);
-  if (!h) return null;
-  const eq = h.eq.map(findC).filter(Boolean);
-  if (eq.length) return { from: code, h, c: eq[0], how: 'mech9', dE: Mixer.dE00(Mixer.hexToLab(h.h), Mixer.hexToLab(eq[0].h)) };
-  const hl = Mixer.hexToLab(h.h);
-  let best = null;
-  for (const x of COLORS) { if (!/^C\d/.test(x.c) || x.k !== 'solid') continue; const d = Mixer.dE00(hl, Mixer.hexToLab(x.h)); if (!best || d < best.dE) best = { c: x, dE: d }; }
-  return { from: code, h, c: best.c, how: 'gần nhất', dE: best.dE };
+// A code is used as itself (catalogue swatch). For H codes the catalogue's C equivalent is shown as info only.
+function resolve(code) {
+  const c = findAny(code) || (/^\d+$/.test(code) ? findAny('C' + code) : null);
+  if (!c) return null;
+  const eq = c.c.startsWith('H') ? (c.eq || []).map(findAny).filter(Boolean)[0] : (c.hq ? findAny(c.hq) : null);
+  return { from: code, c, eq };
 }
 function guideTarget(raw) {
   const items = parseRecipe(raw); if (!items) return null;
-  const rows = items.map(it => ({ ...it, r: toC(it.code) }));
+  const rows = items.map(it => ({ ...it, r: resolve(it.code) }));
   const bad = rows.filter(x => !x.r).map(x => x.code);
   if (bad.length) return { error: 'Không tìm thấy mã: ' + bad.join(', ') };
   const tot = rows.reduce((s, x) => s + x.part, 0);
@@ -89,7 +85,7 @@ function guideTarget(raw) {
 function target() {
   if (state.recipe) { const g = guideTarget(state.recipe); if (g && !g.error) return g; }
   if (state.custom) return { c: state.custom.toUpperCase(), en: 'Màu cậu nhập', jp: '', h: state.custom, k: 'solid', src: 'user' };
-  return COLORS.find(c => c.c === state.target) || COLORS[0];
+  return ALL.find(c => c.c === state.target) || COLORS[0];
 }
 const textOn = hex => (Mixer.hexToLab(hex)[0] > 60 ? '#141414' : '#ffffff');
 const pname = p => `${p.brand} ${p.name}`;
@@ -167,9 +163,9 @@ function compute() {
   const t = target();
   $('swT').style.background = t.h; $('swT').style.color = textOn(t.h);
   $('tCode').textContent = t.c + (t.src === 'est' ? ' ≈' : '');
-  const SRC = { mix: 'trộn theo công thức', pv: 'paint-vault', samec: 'samec', buzatto: 'misturador', alias: 'theo mã tương đương', est: 'ước lượng', user: 'cậu nhập' };
-  $('tName').textContent = [t.en, t.jp].filter(Boolean).join(' · ') + ` · ${t.h.toUpperCase()} (${SRC[t.src] || t.src})` + (t.h2 ? ` · ${SRC[t.src2]} ${t.h2.toUpperCase()}, lệch ΔE ${Mixer.dE00(Mixer.hexToLab(t.h), Mixer.hexToLab(t.h2)).toFixed(1)}` : '');
-  $('guide').innerHTML = t.rows ? `<table><thead><tr><th>Hướng dẫn</th><th>%</th><th>Đổi sang Mr. Color</th><th>Lệch</th></tr></thead><tbody>${t.rows.map(x => `<tr><td>${x.r.h ? `<i class="chip" style="background:${esc(x.r.h.h)}"></i> ${esc(x.code)} ${esc(x.r.h.en)}` : esc(x.code)}</td><td>${(x.part / t.tot * 100).toFixed(0)}</td><td><i class="chip" style="background:${esc(x.r.c.h)}"></i> ${esc(x.r.c.c)} ${esc(x.r.c.en)}${x.r.how ? ` <span class="tag">(${esc(x.r.how)})</span>` : ''}</td><td>${x.r.dE != null ? 'ΔE ' + x.r.dE.toFixed(1) : '—'}</td></tr>`).join('')}</tbody></table><p class="tag">Màu đích là hỗn hợp của các màu Mr. Color trên theo đúng tỷ lệ hướng dẫn. Bên dưới là cách pha lại bằng sơn cậu có.</p>` : '';
+  const SRC = { cat: 'catalogue Mr. Hobby 2024-2025', mix: 'trộn theo công thức', pv: 'paint-vault', samec: 'samec', buzatto: 'misturador', alias: 'theo mã tương đương', est: 'ước lượng', user: 'cậu nhập' };
+  $('tName').textContent = [t.en, t.jp].filter(Boolean).join(' · ') + ` · ${t.h.toUpperCase()} (${SRC[t.src] || t.src})` + (t.h2 ? ` · ${SRC[t.src2]} ${t.h2.toUpperCase()}, lệch ΔE ${Mixer.dE00(Mixer.hexToLab(t.h), Mixer.hexToLab(t.h2)).toFixed(1)}` : '') + (() => { const r = !t.rows && resolve(t.c.toUpperCase()); return r && r.eq ? ` · tương đương ${r.eq.c} (${r.eq.h.toUpperCase()})` : ''; })();
+  $('guide').innerHTML = t.rows ? `<table><thead><tr><th>Mã</th><th>%</th><th>Màu theo catalogue</th><th>Mã tương đương</th></tr></thead><tbody>${t.rows.map(x => `<tr><td>${esc(x.r.c.c)}</td><td>${(x.part / t.tot * 100).toFixed(0)}</td><td><i class="chip" style="background:${esc(x.r.c.h)}"></i> ${esc(x.r.c.en)}</td><td>${x.r.eq ? `<i class="chip" style="background:${esc(x.r.eq.h)}"></i> ${esc(x.r.eq.c)} <span class="tag">ΔE ${Mixer.dE00(Mixer.hexToLab(x.r.c.h), Mixer.hexToLab(x.r.eq.h)).toFixed(1)}</span>` : '—'}</td></tr>`).join('')}</tbody></table><p class="tag">Màu đích là hỗn hợp đúng các mã trên (màu in trong catalogue Mr. Hobby 2024-2025), theo tỷ lệ hướng dẫn. Mã tương đương chỉ để tham khảo. Bên dưới là cách pha lại bằng sơn cậu có.</p>` : '';
   const w = [];
   const hasFx = state.paints.some(p => p.on && kindOf(p) === t.k);
   if (KIND[t.k] && hasFx) w.push(`Màu đích là sơn ${KIND[t.k]}. Mỗi công thức luôn có ít nhất một lọ ${KIND[t.k]} của cậu làm nền. Độ lệch chỉ tính theo màu, không tính độ ánh.`);
@@ -199,22 +195,22 @@ function compute() {
   }, 30);
 }
 
-const SERIES = ['all', ...new Set(COLORS.map(c => c.s))];
+const SERIES = ['all', ...new Set(ALL.map(c => c.s))];
 function renderFilters() {
   $('filters').innerHTML = SERIES.map(s => `<button data-s="${esc(s)}" aria-pressed="${state.series === s}">${s === 'all' ? 'Tất cả' : esc(s)}</button>`).join('');
 }
 function renderCatalog() {
   const q = state.q.trim().toLowerCase();
-  const list = COLORS.filter(c => (state.series === 'all' || c.s === state.series) && (!q || (c.c + ' ' + c.en + ' ' + c.jp).toLowerCase().includes(q)));
+  const list = ALL.filter(c => (state.series === 'all' || c.s === state.series) && (!q || (c.c + ' ' + c.en + ' ' + c.jp).toLowerCase().includes(q)));
   $('cat').innerHTML = list.map(c => `<button data-c="${esc(c.c)}" aria-current="${!state.custom && state.target === c.c}"><i style="background:${esc(c.h)}"></i><span><b>${esc(c.c)}${c.src === 'est' ? ' ≈' : ''}</b><br>${esc(c.en)}</span></button>`).join('') || '<p>Không tìm thấy màu nào.</p>';
-  $('stat').textContent = `${COLORS.length} màu Mr. Color · ${state.paints.filter(p => p.on).length} lọ sơn đang bật`;
+  $('stat').textContent = `${COLORS.length} màu Mr. Color + ${HC.length} màu Aqueous (H) · ${state.paints.filter(p => p.on).length} lọ sơn đang bật`;
 }
 
 function renderRack() {
   $('rack').innerHTML = state.paints.map((p, i) => `<button class="btl${p.on ? '' : ' off'}" data-r="${i}" title="${esc(pname(p))} ${esc(p.hex.toUpperCase())}"><i></i><b style="background:${esc(p.hex)}"></b><span>${esc(p.name)}</span></button>`).join('') || '<p class="tag">Giá trống.</p>';
 }
 const LIB = () => [...COLORS.map(c => ({ code: c.c, brand: 'Mr. Color', en: c.en, hex: c.h, kind: ['metal', 'pearl', 'clear'].includes(c.k) ? c.k : 'solid' })),
-  ...(window.H_COLORS || []).map(h => ({ code: h.c, brand: 'Mr. Hobby Aqueous', en: h.en, hex: h.h, kind: /metal|silver|gold|copper|iron|steel/i.test(h.en) ? 'metal' : /clear/i.test(h.en) ? 'clear' : 'solid' }))];
+  ...HC.map(h => ({ code: h.c, brand: 'Mr. Hobby Aqueous', en: h.en, hex: h.h, kind: ['metal', 'pearl', 'clear'].includes(h.k) ? h.k : 'solid' }))];
 function renderRackRes() {
   const q = $('rackQ').value.trim().toLowerCase();
   if (!q) { $('rackRes').innerHTML = ''; return; }
@@ -288,16 +284,16 @@ const normHex = v => { v = v.trim().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/i.t
 function applyTarget() {
   const raw = $('tIn').value.trim(); if (!raw) return;
   const items = parseRecipe(raw);
-  if (items && (items.length > 1 || /%|:|\d\s*$/.test(raw.replace(/^[A-Z]{1,4}\d{1,4}$/i, '')) || /^H\d/i.test(raw))) {
+  if (items && (items.length > 1 || /%|:|\d\s*$/.test(raw.replace(/^[A-Z]{1,4}\d{1,4}$/i, '')))) {
     const g = guideTarget(raw);
     if (g.error) { $('tMsg').textContent = g.error; return; }
     state.recipe = raw; state.custom = null; $('tMsg').textContent = ''; loadG(raw); save(); renderCatalog(); compute(); return;
   }
   state.recipe = null;
   const code = raw.toUpperCase().replace(/[\s-]/g, '');
-  const hit = COLORS.find(c => c.c.toUpperCase() === code) || COLORS.find(c => c.c.toUpperCase() === 'C' + code);
+  const hit = findAny(code) || findAny('C' + code);
   if (hit) { state.target = hit.c; state.custom = null; $('tMsg').textContent = ''; }
-  else { const h = normHex(raw); if (!h) { $('tMsg').textContent = 'Không nhận ra. Nhập mã như C13, GX5, SM201 hoặc hex như #586569.'; return; } state.custom = h; $('tMsg').textContent = ''; }
+  else { const h = normHex(raw); if (!h) { $('tMsg').textContent = 'Không nhận ra. Nhập mã như C29, H29, GX5, SM201 hoặc hex như #586569.'; return; } state.custom = h; $('tMsg').textContent = ''; }
   save(); renderCatalog(); compute();
 }
 $('tGo').addEventListener('click', applyTarget);

@@ -130,13 +130,13 @@ a{color:var(--acc)}
 
   <div>
     <section class="card" style="margin-top:0" id="catalog">
-      <h2>Danh mục Mr. Color</h2>
+      <h2>Danh mục Mr. Color + Aqueous (H)</h2>
       <div class="row">
         <div style="flex:3 1 200px"><label for="q">Lọc danh mục</label><input id="q" type="search" placeholder="gray, RLM, FS, グレー…" autocomplete="off"></div>
         <div style="flex:2 1 200px"><label for="tIn">Màu đích: mã, hex hoặc công thức %</label><div class="row" style="flex-wrap:nowrap"><input id="tIn" type="text" placeholder="C13 · #586569 · H1 50% + H3 30% + H24 20%" autocomplete="off" spellcheck="false"><button id="tGo" class="pri">Pha</button></div><p class="tag" id="tMsg" style="margin:4px 0 0"></p></div>
       </div>
       <h3 style="font-size:16px;margin:14px 0 4px">Công thức theo hướng dẫn (mã + %)</h3>
-      <p class="tag">Nhập từng màu trong hướng dẫn Gunpla, nhận cả mã H, C, GX. Mã H tự đổi sang màu C.</p>
+      <p class="tag">Nhập từng màu trong hướng dẫn Gunpla, nhận cả mã H, C, GX. Mỗi mã dùng đúng màu của nó trong catalogue; mã C/H tương đương chỉ hiện để tham khảo.</p>
       <div id="gRows"></div>
       <div class="row" style="margin-top:8px"><button id="gAdd" aria-label="Thêm màu vào công thức">+ Thêm màu</button><button id="gGo" class="pri">Pha theo công thức</button></div>
       <p class="tag" id="gMsg"></p>
@@ -167,7 +167,7 @@ a{color:var(--acc)}
 </main>
 
 <footer class="wrap">
-  <p>Danh mục mã và tên: mech9.com (Mr. Color Paints Color Chart). Mã màu hiển thị: ưu tiên số đo trên paint-vault.com (bảng Gaianotes ↔ Mr. Hobby), sau đó bộ dữ liệu cộng đồng samec và misturador-tintas; khi có hai nguồn, trang hiện cả hai và độ lệch giữa chúng. Phần còn thiếu được ước lượng. Mô hình pha: phổ phản xạ 36 dải (Burns) và Kubelka-Munk, độ lệch đo bằng CIEDE2000. Màu trên màn hình chỉ là gần đúng; hãy phun thử trước khi pha mẻ lớn.</p>
+  <p>Mã, tên và màu hiển thị: Mr. Hobby Catalogue 2024-2025 (màu in của từng ô mẫu, gồm Mr. Color C, GX, CR, SM, UM, CRE, CV, CA, LAC, XGC, Lascivus và Aqueous H, kèm mã tương đương C ↔ H). Mã không có trong catalogue: số đo paint-vault.com, rồi bộ dữ liệu samec và misturador-tintas, còn lại ước lượng. Trang hiện cả giá trị cũ và độ lệch khi hai nguồn khác nhau. Mô hình pha: phổ phản xạ 36 dải (Burns) và Kubelka-Munk, độ lệch đo bằng CIEDE2000. Màu trên màn hình chỉ là gần đúng; hãy phun thử trước khi pha mẻ lớn.</p>
 </footer>
 
 <script src="data.js"></script>
