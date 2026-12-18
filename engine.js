@@ -147,13 +147,27 @@
     return Math.sqrt((dL / Sl) ** 2 + (dC / Sc) ** 2 + (dH / Sh) ** 2 + Rt * (dC / Sc) * (dH / Sh));
   }
 
+  // Real paint never reflects ~0% in its absorption bands, and white (TiO2) scatters far more than
+  // coloured pigments; plain single-constant KM on sRGB-derived spectra therefore lets strong colours
+  // swamp white (50:50 red + white came out almost pure red). Model: reflectance floored at R_MIN,
+  // each paint's share weighted by a scattering factor S = S_MIN + (1 - S_MIN) * luminance, and an RGB
+  // residual (paint colour minus its own floored-KM colour) mixed linearly so a single paint stays exact.
+  const R_MIN = 0.02, R_MAX = 0.98, S_MIN = 0.3;
   function prep(paints) {
-    return paints.map(p => ({ ...p, KS: reflectance(p.hex).map(ks), s: p.strength > 0 ? p.strength : 1 }));
+    return paints.map(p => {
+      const R = reflectance(p.hex).map(v => clamp(v, R_MIN, R_MAX));
+      const lin = hexToRgb(p.hex).map(toLin);
+      const Y = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+      const own = specToRgb(R);
+      return { ...p, KS: R.map(ks), sc: S_MIN + (1 - S_MIN) * Y, res: lin.map((v, i) => v - own[i]), s: p.strength > 0 ? p.strength : 1 };
+    });
   }
-  // Effective KM weights = volume share × tinting strength.
+  // Effective KM weights = volume share × tinting strength × scattering.
   function evalMix(P, idx, w, targetLab) {
-    const R = mixSpectrum(idx.map(i => P[i].KS), w.map((x, j) => x * P[idx[j]].s));
-    const lin = specToRgb(R);
+    const vol = w.map((x, j) => x * P[idx[j]].s);
+    const R = mixSpectrum(idx.map(i => P[i].KS), vol.map((x, j) => x * P[idx[j]].sc));
+    const vt = vol.reduce((a, b) => a + b, 0) || 1;
+    const lin = specToRgb(R).map((v, k) => clamp(v + idx.reduce((a, i, j) => a + vol[j] / vt * P[i].res[k], 0), 0, 1));
     const lab = linToLab(lin);
     return { R, lin, lab, dE: targetLab ? dE00(targetLab, lab) : 0 };
   }
@@ -200,7 +214,8 @@
 
   const SIZES = { 1: 1, 2: 60, 3: 24, 4: 14 };
   function findRecipes(paints, targetHex, opts = {}) {
-    const maxN = Math.min(opts.maxPaints || 3, paints.length);
+    const unlimited = !(opts.maxPaints > 0) || opts.maxPaints > 4;
+    const maxN = Math.min(unlimited ? 3 : opts.maxPaints, paints.length);
     const P = prep(paints);
     const tLab = hexToLab(targetHex);
     const found = [];
@@ -216,6 +231,24 @@
       }
     }
     found.sort((a, b) => a.dE - b.dE);
+    // No colour limit: grow the best recipes one paint at a time while ΔE keeps dropping.
+    if (unlimited && P.length > maxN) {
+      const seeds = found.slice(0, 6).map(f => f.idx.length > 1 ? { idx: f.idx, ...refine(P, f.idx, f.w, tLab) } : f);
+      for (let g of seeds) {
+        for (;;) {
+          let best = null;
+          for (let i = 0; i < P.length; i++) {
+            if (g.idx.includes(i)) continue;
+            const idx = [...g.idx, i], w0 = [...g.w.map(x => x * 0.95), 0.05];
+            const r = refine(P, idx, w0, tLab);
+            if (!best || r.dE < best.dE) best = { idx, ...r };
+          }
+          if (!best || best.dE > g.dE - 0.15) break;
+          g = best; found.push({ ...g });
+        }
+      }
+      found.sort((a, b) => a.dE - b.dE);
+    }
     const top = found.slice(0, 14).map(f => {
       const r = f.idx.length > 1 ? refine(P, f.idx, f.w, tLab) : f;
       // drop paints that ended up negligible

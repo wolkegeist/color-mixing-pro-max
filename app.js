@@ -26,7 +26,7 @@ const kindOf = p => p.kind || 'solid';
 // Solid targets mix from solid paints only; effect targets (metal, pearl, clear, fluo) may use every paint.
 const usable = (p, t) => t.k === 'solid' || t.k === 'base' ? kindOf(p) === 'solid' : true;
 
-let state = { defaultsVer: 4, paints: DEFAULT_PAINTS.map(p => ({ ...p })), target: 'C13', custom: null, maxN: 3, drops: 40, ml: 10, q: '', series: 'all' };
+let state = { defaultsVer: 5, paints: DEFAULT_PAINTS.map(p => ({ ...p })), target: 'C13', custom: null, maxN: 0, drops: 40, ml: 10, q: '', series: 'all' };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.paints)) state = { ...state, ...s }; } catch (e) {}
 // Add default paints introduced after a visitor saved their list (by id, once).
 if ((state.defaultsVer || 1) < 2) {
@@ -50,6 +50,7 @@ if (state.defaultsVer < 4) {
   }
   state.defaultsVer = 4;
 }
+if (state.defaultsVer < 5) { state.maxN = 0; state.defaultsVer = 5; } // Ky: no colour limit by default
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
 const KIND = { metal: 'kim loại', pearl: 'ngọc trai', clear: 'trong suốt', fluo: 'huỳnh quang', base: 'phụ gia mờ' };
@@ -299,7 +300,7 @@ function applyTarget() {
 $('tGo').addEventListener('click', applyTarget);
 $('tIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyTarget(); } });
 for (const id of ['maxN', 'drops', 'ml']) $(id).addEventListener('change', e => {
-  const v = +e.target.value; if (!(v > 0)) return;
+  const v = +e.target.value; if (!(v > 0) && !(id === 'maxN' && v === 0)) return;
   state[id] = v; save(); compute();
 });
 

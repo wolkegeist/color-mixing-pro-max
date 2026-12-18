@@ -26,7 +26,7 @@ Mọi lọ đã pha sẵn với thinner tỷ lệ 1:2. Không đưa lời khuyê
 1. Có repo `wolkegeist/color-mixing-pro-max` hoặc thư mục `/mnt/project-files/mr-color-mixer/`: chạy `node cli.js <MÃ hoặc #hex> <số màu tối đa 2-4> [paints.json]`. paints.json là mảng `{id, brand, name, hex, kind, strength}` với kind = solid | metal | pearl | clear.
 2. Không có: gửi Ky link công cụ https://claude.ai/artifact/BWFDHKGZhXMB5EzQ1WaZzi.
 3. Màu của mã: lấy theo Mr. Hobby Catalogue 2024-2025 (data.js, src "cat"); mã không có trong catalogue thì dùng paint-vault.com, rồi samec/misturador. Khi hai nguồn khác nhau thì nêu cả hai và độ lệch. Mã C và mã H là hai màu riêng: C29 là Hull Red, H29 là Salmon Pink; tương đương của C29 là H17 Cocoa Brown.
-4. Quy tắc: màu đích đặc chỉ pha từ sơn đặc; màu đích kim loại, ngọc trai, clear phải có ít nhất một lọ cùng loại. Mô hình phổ 36 dải (Burns LHTSS) + Kubelka-Munk, độ lệch CIEDE2000.
+4. Quy tắc: màu đích đặc chỉ pha từ sơn đặc; màu đích kim loại, ngọc trai, clear phải có ít nhất một lọ cùng loại. Mô hình phổ 36 dải (Burns LHTSS, phản xạ tối thiểu 2%) + Kubelka-Munk có hệ số tán xạ theo độ sáng (trắng không bị màu đậm lấn át), độ lệch CIEDE2000. Mặc định không giới hạn số màu mỗi công thức.
 
 ## Công thức hướng dẫn Gunpla (mã + %)
 - Không giới hạn số màu trong công thức.
