@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pha màu Mr. Color</title>
+<meta name="claude:search" content="Công cụ pha màu cho mô hình: chọn một màu Mr. Color trong danh mục gần 300 mã, công cụ tính công thức pha từ các lọ sơn đang có theo phần, giọt và ml, kèm độ lệch ΔE và gợi ý lót. Giao diện hai ô màu lớn so sánh màu đích và màu pha, danh sách công thức có thanh tỷ lệ, và bảng sơn có thể sửa. Giống một bảng quy đổi sơn hay paint mixing calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#131316);--card:light-dark(#ffffff,#1d1d22);--ink:light-dark(#18181c,#ecebe6);--mute:light-dark(#5d5b57,#a3a19b);--line:light-dark(#dedad2,#32323a);--acc:light-dark(#b3122c,#ff5a6e);--field:light-dark(#faf9f6,#17171b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:800;margin-bottom:12px}
+p{margin:0 0 8px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+header.wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between;padding-top:20px}
+header p{color:var(--mute);margin:0;max-width:60ch}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 14px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+input,select{background:var(--field);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%}
+input[type=color]{padding:3px;width:52px;flex:none}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;min-height:clamp(220px,38vh,380px);border:1px solid var(--line)}
+.sw{display:flex;flex-direction:column;justify-content:flex-end;padding:16px;gap:2px}
+.sw b{font-size:clamp(22px,4vw,34px);font-weight:800;line-height:1.05}
+.sw span{font-size:14px;opacity:.85}
+.meter{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin:14px 2px 4px}
+.meter strong{font-size:40px;font-weight:800;line-height:1}
+.meter em{font-style:normal;font-weight:700}
+.warn{border-left:4px solid var(--acc);padding:8px 12px;background:var(--field);border-radius:6px;margin:10px 0;font-size:15px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.row>div{flex:1 1 120px}
+.rec{border-top:1px solid var(--line);padding:14px 0}
+.rec:first-of-type{border-top:0}
+.rec h3{font-size:17px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.chip{display:inline-block;width:22px;height:22px;border-radius:6px;border:1px solid #0003;vertical-align:-5px;flex:none}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:end;padding:6px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:start}
+th{font-weight:500;color:var(--mute);font-size:14px}
+.tag{font-size:13px;color:var(--mute)}
+.best{color:var(--acc);font-weight:700;font-size:14px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px}
+.filters button{flex:none;min-height:36px;font-size:14px;border-radius:999px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;max-height:560px;overflow:auto;padding:2px}
+.cat button{display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;text-align:start;min-height:0;border-radius:10px}
+.cat i{display:block;height:46px}
+.cat span{padding:6px 8px;font-size:13px;line-height:1.25}
+.cat button[aria-current=true]{outline:3px solid var(--acc);outline-offset:1px}
+.paint{display:grid;grid-template-columns:44px minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.9fr) 58px 44px 44px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.paint input,.paint select{padding:0 6px}
+.paint input[type=color]{width:44px;padding:2px}
+.paint button{padding:0;min-width:44px;font-size:18px}
+.paint.off input[type=text]{opacity:.45;text-decoration:line-through}
+.jump{display:none}
+.st{display:flex;align-items:center;gap:8px;margin:0;color:var(--mute);font-size:14px}.st span{display:none;flex:none}
+@media(max-width:520px){.st span{display:inline}}
+@media(max-width:860px){.jump{display:inline-flex;align-items:center;min-height:44px}}
+@media(max-width:520px){.paint{grid-template-columns:44px minmax(0,1fr) minmax(0,1.4fr);grid-template-areas:"c b n" "s s t";}.paint>:nth-child(1){grid-area:c}.paint>:nth-child(2){grid-area:b}.paint>:nth-child(3){grid-area:n}.paint>:nth-child(4){grid-area:k}.paint>:nth-child(5){grid-area:s;width:auto}.paint{grid-template-areas:"c b b n n n" "k k s s t d";grid-template-columns:44px repeat(4,minmax(0,1fr)) 44px}.paint>:nth-child(6){grid-area:t}.paint>:nth-child(7){grid-area:d}.phead{display:none}.cat{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+.phead{display:grid;grid-template-columns:44px minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.9fr) 58px 88px;gap:6px;font-size:13px;color:var(--mute);margin-top:8px}
+section{margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+ul{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:no-preference){.sw{transition:background-color .25s}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div>
+    <h1>Pha màu Mr. Color</h1>
+    <p>Chọn màu Mr. Color cần có, công cụ tính công thức pha từ các lọ sơn cậu đang giữ.</p>
+  </div>
+  <p class="tag" id="stat"></p>
+</header>
+
+<main class="wrap grid">
+  <div>
+    <div class="hero" aria-live="polite">
+      <div class="sw" id="swT"><span>Màu đích</span><b id="tCode">—</b><span id="tName"></span></div>
+      <div class="sw" id="swM"><span>Màu pha được</span><b id="mHex">—</b><span id="mName"></span></div>
+    </div>
+    <div class="meter"><strong id="dE">–</strong><em id="verdict"></em><span class="tag">ΔE2000 so với màu đích</span></div>
+    <a class="jump" href="#catalog">Đổi màu đích ↓</a>
+    <div id="warn"></div>
+
+    <section class="card">
+      <div class="row">
+        <div><label for="maxN">Số màu tối đa mỗi công thức</label>
+          <select id="maxN"><option value="2">2 màu</option><option value="3" selected>3 màu</option><option value="4">4 màu</option></select></div>
+        <div><label for="drops">Tổng số giọt</label><input id="drops" type="number" min="5" max="500" value="40" inputmode="numeric"></div>
+        <div><label for="ml">Tổng lượng (ml)</label><input id="ml" type="number" min="0.5" max="200" step="0.5" value="10" inputmode="decimal"></div>
+      </div>
+      <div id="recipes" style="margin-top:8px"></div>
+    </section>
+
+    <section class="two">
+      <div class="card"><h2>Gợi ý lót</h2><div id="primer"></div></div>
+      <div class="card"><h2>Airbrush · 20 PSI</h2><div id="air"></div></div>
+    </section>
+  </div>
+
+  <div>
+    <section class="card" style="margin-top:0" id="catalog">
+      <h2>Danh mục Mr. Color</h2>
+      <div class="row">
+        <div style="flex:3 1 200px"><label for="q">Tìm theo mã hoặc tên</label><input id="q" type="search" placeholder="C13, gray, RLM, グレー…" autocomplete="off"></div>
+        <div style="flex:1 1 130px"><label for="custom">Hoặc màu tự chọn</label><div class="row" style="flex-wrap:nowrap"><input id="custom" type="color" value="#586569" aria-label="Chọn màu tự do"><button id="useCustom">Dùng</button></div></div>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Lọc theo dòng"></div>
+      <div class="cat" id="cat"></div>
+      <p class="tag" style="margin-top:8px">Mã có dấu ≈ là màu hiển thị ước lượng. Màu kim loại, ngọc trai, trong suốt, huỳnh quang chỉ pha gần đúng về sắc độ.</p>
+    </section>
+
+    <section class="card">
+      <h2>Sơn cậu đang có</h2>
+      <p class="tag">Mã màu là ước lượng. Cậu nên phun một mẫu, chụp dưới ánh sáng trắng rồi chỉnh lại ô màu cho khớp. "Độ mạnh" tăng lên nếu màu đó lấn át khi pha (đen, xanh thường mạnh hơn trắng).</p>
+      <div class="phead"><span>Màu</span><span>Hãng</span><span>Tên</span><span>Loại</span><span>Độ mạnh</span><span>Dùng · Xoá</span></div>
+      <div id="paints"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="pri" id="add">Thêm sơn</button>
+        <button id="reset">Khôi phục danh sách gốc</button>
+      </div>
+      <p class="tag" style="margin-top:10px">Mã màu Lascivus Pale Red, Gaia Clear Green và các màu kim loại, ngọc trai là ước lượng.</p>
+      <h3 style="font-size:16px;margin-top:16px">Lót (không dùng để pha)</h3>
+      <ul><li>Sunin7 EX White primer</li><li>Sunin7 EX Black primer</li></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>Danh mục mã và tên: mech9.com (Mr. Color Paints Color Chart). Mã màu hiển thị: bộ dữ liệu cộng đồng samec và misturador-tintas trên GitHub, phần còn thiếu được ước lượng. Mô hình pha: phổ phản xạ 36 dải (Burns) và Kubelka-Munk, độ lệch đo bằng CIEDE2000. Màu trên màn hình chỉ là gần đúng; hãy phun thử trước khi pha mẻ lớn.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

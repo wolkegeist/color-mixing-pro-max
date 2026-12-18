@@ -1,0 +1,267 @@
+C1|White|ホワイト(白)
+C2|Black|ブラック(黒)
+C3|Red|レッド(赤)
+C4|Yellow|イエロー(黄)
+C5|Blue|ブルー(青)
+C6|Green|グリーン(緑)
+C7|Brown|ブラウン(茶)
+C8|Silver|シルバー
+C9|Gold|ゴールド(金)
+C10|Copper|カッパー(銅)
+C11|Light Gull Gray/Gull Gray|ガルグレー
+C12|Olive Drab (1)|オリーブドラプ(1)
+C13|Neutral Gray|ニュートラルグレー
+C14|Navy Blue|ネービーブルー
+C15|IJN Green (Nakajima)|暗緑色(中島系)
+C16|IJA Green|濃緑色
+C17|RLM71 Dark Green|RLM71ダークグリーン
+C18|RLM70 Black Green|RLM70 ブラックグリーン
+C19|Sandy Brown|サンディブラウン
+C20|Light Blue|ライトブルー
+C21|Middle Stone|ミドルストーン
+C22|Dark Earth|ダークアース
+C23|Dark Green (2)|ダークグリーン(2)
+C25|Dark Seagray|ダークシーグレー
+C26|Duck Egg Green|ダックエッググリーン
+C27|Interior Green|機体内部色
+C28|Steel|黒鉄色
+C29|Hull Red/Cocoa Brown|艦底色
+C30|Flat Base|フラットベース
+C31|Dark Gray (1)|軍艦色(1)
+C32|Dark Gray (2)|軍艦色(2)
+C33|Flat Black|つや消しブラック
+C34|Sky Blue|スカイブルー
+C35|IJN Gray (Mitsubishi)|明灰白色(三菱系)
+C36|RLM74 Gray Green|RLM74グレーグリーン
+C37|RLM75 Gray Violet|RLM75 グレーバイオレット
+C38|Olive Drab (2)|オリーブドラブ(2)
+C39|Dark Yellow (Sandy Yellow)|ダークイエロー
+C40|German Gray/Field Gray (1)|ジャーマングレー
+C41|Red Brown|レッドブラウン
+C42|Mahogany|マホガニー
+C43|Wood Brown|ウッドブラウン
+C44|Tan|タン
+C45|Sail Color|セールカラー
+C46|Clear|クリアー(透明)
+C47|Clear Red|クリアーレッド
+C48|Clear Yellow|クリアーイエロー
+C49|Clear Orange|クリアーオレンジ
+C50|Clear Blue|クリアーブルー
+C51|Flesh|薄茶色(フレッシュ)
+C52|Field Gray (2)|フィールドグレー(2)
+C54|Khaki Green|カーキグリーン
+C55|Khaki|カーキ
+C56|IJN Gray Green (Nakajima)|明灰緑色(中島系)
+C57|Metallic Blue Green|青竹色
+C58|Orange Yellow|黄橙色
+C59|Orange|オレンジ(橙)
+C60|RLM02 Gray|RLM02グレー
+C61|Burnt Iron|焼鉄色
+C62|Flat White|つや消しホワイト
+C63|Pink|ピンク(桃)
+C64|Yellow Green/Le Mans Green|ルマングリーン(黄緑)
+C65|Indy Blue/Bright Blue|インディブルー
+C66|Daytona Green/Bright Green|デイトナグリーン
+C67|Purple|パープル紫
+C68|Monza Red/Red Madder|モンザレッド
+C69|Grand Prix White/Off White|グランプリホワイト
+C70|Dark Green|ダークグリーン
+C71|Midnight Blue|ミッドナイトブルー
+C72|Medium Blue/Intermediate Blue|ミディアムブルー
+C73|Aircraft Gray|エアクラフトグレー
+C74|Air Superiority Blue|エアスペリオリティーブルー
+C75|Metallic Red|メタリックレッド
+C76|Metallic Blue|メタリックブルー
+C77|Metallic Green|メタリックグリーン
+C78|Metal Black|メタルブラック
+C79|Shine Red|シャインレッド
+C80|Cobalt Blue|コバルトブルー
+C81|Russet/Azuki|あずき色(赤2号)
+C90|Shine Silver|シャインシルバー
+C92|Semi Gloss Black|セミグロスブラック
+C97|Light Gray|灰色9号
+C100|Maroon/Wine Red|マルーン
+C101|Smoke Gray|スモークグレー
+C102|Smoke Blue|スモークブルー
+C104|Gun Chrome|ガンクローム
+C107|Character White|キャラクターホワイト
+C108|Character Red|キャラクターレッド
+C109|Character Yellow|キャラクターイエロー
+C110|Character Blue|キャラクターブルー
+C111|Character Flesh (1)|キャラクターフレッシュ(1)
+C112|Character Flesh (2)|キャラクターフレッシュ(2)
+C113|RLM04 Yellow|RLM04 イエロー
+C114|RLM23 Red|RLM23レッド
+C115|RLM65 Light Blue|RLM65ライトブルー
+C116|RLM66 Black Gray|RLM66ブラックグレー
+C117|RLM76 Light Blue|RLM76ライトブルー
+C118|RLM78 Light Blue|RLM78ライトブルー
+C119|RLM79 Sand Yellow|RLM79サンドイエロー
+C120|RLM80 Olive Green|RLM80オリーブグリーン
+C121|RLM81 Brown Violet|RLM81ブラウンバイオレット
+C122|RLM82 Light Green|RLM82ライトグリーン
+C123|RLM83 Dark Green|RLM83ダークグリーン
+C124|Dark Green (Mitsubishi)|暗緑色(三菱系)
+C125|Cowling Color|カウリング色
+C126|Cockpit Color (Mitsubishi)|コクピット色(三菱系)
+C127|Cockpit Color (Nakajima)|コクピット色(中島系)
+C128|Gray Green|灰緑色
+C129|Dark Green (Nakajima)|濃緑色(中島系)
+C130|Dark Green (Kawasaki)|濃緑色(川崎系)
+C131|Propeller Color|赤褐色
+C132|Earth Green|土草色
+C133|Earth|土地色
+C134|Grass Green|草色
+C135|Russian Green (1)|ロシアングリーン(1)
+C136|Russian Green (2)|ロシアングリーン(2)
+C137|Tire Black|タイヤブラック
+C138|Clear Green|クリアーグリーン
+C151|White Pearl|ホワイトパール
+C152|Green Pearl|グリーンパール
+C153|Red Pearl|レッドパール
+C154|Blue Pearl|ブルーパール
+C155|Super Clear|スーパークリアー
+C156|Super White|スーパーホワイト
+C157|Super Black|スーパーブラック
+C158|Super Italian Red|スーパーイタリアンレッド
+C159|Super Silver|スーパーシルバー
+C160|Cranberry Red Pearl|クランベリーレッドパール
+C171|Fluorescent Red|蛍光レッド
+C172|Fluorescent Yellow|蛍光イエロー
+C173|Fluorescent Orange|蛍光オレンジ
+C174|Fluorescent Pink|蛍光ピンク
+C175|Fluorescent Green|蛍光グリーン
+C181|Semi Gloss Super Clear|スーパークリアー半光沢
+C182|Flat Clear/Super Clear Flat|スーパークリアーつや消し
+C183|Super Clear Gray Tone|スーパークリアーグレートーン
+C184|Super Clear II|スーパークリアーII
+C188|Flat Base Rough|フラットベースあらめ
+C189|Flat Base Smooth|フラットベースなめらか
+C301|Gray FS36081|グレーFS36081
+C302|Green FS34092|グリーンFS34092
+C303|Green FS34102|グリーンFS34102
+C304|Olive Drab FS34087|オリーブドラブFS34087
+C305|Gray FS36118|グレーFS36118
+C306|Gray FS36270|グレーFS36270
+C307|Gray FS36320|グレーFS36320
+C308|Gray FS36375|グレーFS36375
+C309|Green FS34079|グリーンFS34079
+C310|Brown FS30219|ブラウンFS30219
+C311|Gray FS36622|グレーFS36622
+C312|Green FS34227|グリーンFS34227
+C313|Yellow FS33531|イエローFS33531
+C314|Blue FS35622|ブルーFS35622
+C315|Gray FS16440|グレーFS16440
+C316|White FS17875|ホワイトFS17875
+C317|Gray FS36231|グレーFS36231
+C318|Radome|レドーム
+C319|Light Green|薄松葉色
+C320|Dark Green|濃松葉色
+C321|Light Brown|黄土色
+C322|Phthalo Cyanine Blue|フタロシアニンブルー
+C323|Light Blue|ライトブルー
+C324|Light Gray|ライトグレー
+C325|Gray FS26440|グレーFS26440
+C326|Blue FS15044|ブルーFS15044
+C327|Red FS11136|レッドFS11136
+C328|Blue FS15050|ブルーFS15050
+C329|Yellow FS13538|イエローFS13538
+C330|Dark Green BS381C/641|ダークグリーンBS381C/641
+C331|Dark Sea Gray BS381C/638|ダークシーグレーBS381C/638
+C332|Light Aircraft Gray BS381C/627|ライトエアクラフトグレーBS381C/627
+C333|Extra Dark Seagray BS381C/640|エクストラダークシーグレーBS381C/640
+C334|Barley Gray BS4800/18B21|バーリーグレーBS4800/18B21
+C335|Medium Sea Gray BS381C/637|ミディアムシーグレーBS381C/637
+C336|Hemp BS4800/10B21|ヘンプBS4800/10B21
+C337|Grayish Blue FS35237|グレイッシュブルーFS35237
+C338|Light Gray FS36495|ライトグレーFS36495
+C339|Engine Gray FS16081|エンジングレーFS16081
+C340|Field Green FS34097|フィールドグリーンFS34097
+C351|Zinc Chromate Type I FS34151|ジンク・クロメイト タイプ1 FS34151
+C352|Chromate Yellow Primer FS33481|クロメイトイエロープライマーFS33481
+C353|3/4 Flat Aircraft Gray Green|エアクラフトグレーグリーン
+C361|Dark Green BS641|ダークグリーンBS641
+C362|Ocean Gray|オーシャングレー
+C363|Medium Sea Gray|ミディアムシーグレイ
+C364|Aircraft Gray Green BS283|エアクラフトグレーグリーンBS283
+C365|Gloss Sea Blue FS15042|グロスシーブルーFS15042
+C366|Intermediate Blue FS35164|インターミディエートブルーFS35164
+C367|Blue Gray FS35189|ブルーグレーFS35189
+C368|Sky BS381C/210|スカイBS381C/210
+C369|Dark Earth BS381C/450|ダークアースBS381C/450
+C370|Azure Blue|エイザーブルー
+C371|Blue FS15180|ブルーFS15180
+C372|Untinted White FS17925|アンティンティドホワイトFS17925
+C374|Shallow Ocean Blue|シャロウオーシャンブルー
+C375|Deep Ocean Blue|ディープオーシャンブルー
+C376|Radome Gray|レドームグレー
+C380|Blue 15180 (CS667)|ブルー15180
+C381|Insignia White 17925 (CS667)|インシグニアホワイト17925
+C382|Light Gull Gray 36440 (CS667)|ライトガルグレイ36440
+C383|Dark Green (Kawanishi)|暗緑色(川西系)
+C384|Cockpit Color (Kawanishi)|コクピット色(川西系)
+C385|Red (Japanese Navy Marking)|紅色(日本海軍機用)
+C391|Interior Turquoise Green/Soviet|機体内部色 ターコイズグリーン
+C392|Interior Blue/Soviet|機体内部色 ブルー
+C393|Russian Aircraft Blue 2|ロシアンエアクラフトブルー(2)
+C511|Russian Green 4BO|-
+C512|Russian Green 4BO 1947|-
+C513|Dark Gray|-
+C514|Gray|-
+C515|Faded Gray|-
+C516|Dark Green 3414|濃緑色3414
+C517|Brown 3606|茶色3606
+C518|Olive Drab 2314|OD色2314
+C519|Bronzegrün RAL6031|ブロンセグリュンRAL6031
+C520|Lederbraun RAL8027|レーダァブラオンRAL8027
+C521|Teerschwarz RAL9021|テーアシュバルツRAL9021
+C522|Ground Color|土地色
+C523|Grass Color|草色
+C524|Hay Color|枯草色
+C525|Green|緑色
+C526|Brown|茶色
+C527|Khaki|陸軍カーキ
+C528|IDF Gray 1 (-1981 Sinai)|IDFグレー1
+C529|IDF Gray 2 (-1981 Golan)|IDFグレー2
+C530|IDF Gray 3 (Modern)|IDFグレー3
+C601|IJN Hull Color/Kure|呉海軍工廠標準色
+C602|IJN Hull Color/Sasebo|佐世保海軍工廠標準色
+C603|IJN Hull Color/Maizuru|舞鶴海軍工廠標準色
+C604|IJN Type 21 Camouflage Color|外舷21号色
+C605|IJN Type 22 Camouflage Color|外舷22号色
+C606|IJN Linoleum Deck Color|リノリウム色
+C607|JMSDF 2704 Gray N5|2704(灰色、N5)
+C608|JMSDF 2705 Dark Gray N4|2705(暗灰色、N4)
+C609|JMSDF Cleated Deck Color|滑り止め塗装部色
+AVC01|Graphite Black (40th Anniv.)|グラファイトブラック
+AVC02|Previous Silver (40th Anniv.)|プリビアスシルバー
+AVC03|Cranberry Red Pearl (40th Anniv.)|クランベリーレッドパール
+AVC04|Kitten Blue Pearl (40th Anniv.)|キトンブルーパール
+AVC05|Previous Blue (40th Anniv.)|プリビアスブルー
+AVC06|Russian Aircraft Blue 1 (40th Anniv.)|ロシアンエアクラフトブルー(1)
+AVC07|Previous Red (40th Anniv.)|プリビアスレッド
+AVC08|Blood Red 1 (40th Anniv.)|ブラッドレッド1
+AVC09|Blood Red 2 (40th Anniv.)|ブラッドレッド2
+CP01|Custard Yellow (CS561)|カスタードイエロー
+CP02|Muscat Green (CS561)|マスカットグリーン
+CP03|Mint Green (CS561)|ミントグリーン
+CP04|Turquoise Green (CS561)|ターコイズグリーン
+MT01|Gray Tone 1 (CS564)|グレートーン1
+MT02|Gray Tone 2 (CS564)|グレートーン2
+MT03|Gray Tone 3 (CS564)|グレートーン3
+MT04|Gray Tone 4 (CS564)|グレートーン4
+CMC01|OD Highlight 1 (CS581)|ODハイライト1
+CMC02|OD Highlight 2 (CS581)|ODハイライト2
+CMC03|OD Shadow (CS581)|ODシャドー
+CMC04|DY Highlight 1 (CS582)|DYハイライト1
+CMC05|DY Highlight 2 (CS582)|DYハイライト2
+CMC06|DY Shadow (CS582)|DYシャドー
+SC01|Kure Naval Arsenal Color (CS641)|呉海軍工廠標準色
+SC02|Sasebo Naval Arsenal Color (CS641)|佐世保海軍工廠標準色
+SC03|Maizuru Naval Arsenal Color (CS641)|舞鶴海軍工廠標準色
+SC04|Type 21 Camouflage Color (CS642)|外舷21号色
+SC05|Type 22 Camouflage Color (CS642)|外舷22号色
+SC06|Linoleum Deck Color (CS642)|リノリウム色
+SC17|2704 Gray N5 (CS645)|2704(灰色、N5)
+SC18|2705 Gray N4 (CS645)|2705(暗灰色、N4)
+SC19|Cleated Deck Color (CS645)|滑り止め塗装部色
