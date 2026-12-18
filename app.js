@@ -144,9 +144,16 @@ function renderRecipes(t, recs) {
       ${r.paints.map((p, j) => `<tr><td><i class="chip" style="background:${esc(p.hex)}"></i> ${esc(pname(p))}</td><td>${r.parts[j]}</td><td>${drops[j]}</td><td>${ml[j].toFixed(ml[j] < 1 ? 2 : 1)}</td></tr>`).join('')}
       </tbody></table>
       ${tiny ? '<p class="tag" style="margin-top:6px">Có màu chiếm dưới 3%. Nên trộn trước một hỗn hợp phụ (vd 1 giọt màu đó + 9 giọt trắng hoặc màu chính) rồi đong hỗn hợp này, sẽ dễ chuẩn hơn.</p>' : ''}
-      <button data-copy="${i}" style="margin-top:8px">Chép công thức</button>
+      <div class="row" style="margin-top:8px"><button data-copy="${i}">Chép công thức</button><button data-card="${i}" class="pri">Lưu thẻ ảnh</button></div>
     </div>`;
   }).join('');
+  $('recipes').querySelectorAll('[data-card]').forEach(b => b.addEventListener('click', () => {
+    const r = recs[+b.dataset.card], { drops, ml } = partsLine(r);
+    const card = { id: 'k' + Date.now(), at: new Date().toLocaleString('vi-VN'), t: { c: t.c, en: t.en, h: t.h }, hex: r.partsHex, dE: r.partsDE,
+      rows: r.paints.map((p, j) => ({ name: pname(p), hex: p.hex, part: r.parts[j], drop: drops[j], ml: +ml[j].toFixed(ml[j] < 1 ? 2 : 1) })) };
+    state.cards = [card, ...(state.cards || [])].slice(0, 60); save(); renderCards();
+    saveCardImage(card, b);
+  }));
   $('recipes').querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const r = recs[+b.dataset.copy], { drops, ml } = partsLine(r);
     const txt = `${t.c} ${t.en} ≈ ` + r.paints.map((p, j) => `${pname(p)} ${r.parts[j]} phần (${drops[j]} giọt, ${ml[j].toFixed(1)} ml)`).join(' + ') + ` · ΔE ${r.partsDE.toFixed(1)}`;
@@ -319,12 +326,58 @@ $('gGo').addEventListener('click', () => {
 });
 function loadG(raw) { const it = parseRecipe(raw || ''); if (it) gRows = it.map(x => ({ code: x.code, pct: String(x.part) })); renderG(); }
 
+// Recipe cards: drawn to a PNG, kept in the browser, saved through the downloads capability when offered.
+function drawCard(k) {
+  const W = 1080, rowH = 64, H = 520 + k.rows.length * rowH;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), F = '"Be Vietnam Pro", system-ui, sans-serif';
+  const ink = h => (Mixer.hexToLab(h)[0] > 60 ? '#141414' : '#ffffff');
+  g.fillStyle = '#1d1d22'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#a3a19b'; g.font = `500 26px ${F}`; g.fillText('Color mixing pro max · ' + k.at, 48, 60);
+  const sw = (x, hex, top, big, small) => { g.fillStyle = hex; g.fillRect(x, 90, 492, 220); g.fillStyle = ink(hex); g.font = `500 24px ${F}`; g.fillText(top, x + 24, 200); g.font = `800 46px ${F}`; g.fillText(big, x + 24, 252); g.font = `400 24px ${F}`; g.fillText(small.slice(0, 34), x + 24, 290); };
+  sw(48, k.t.h, 'Màu đích', k.t.c, k.t.en); sw(540, k.hex, 'Màu pha được', k.hex.toUpperCase(), '');
+  g.fillStyle = '#ecebe6'; g.font = `800 40px ${F}`; g.fillText(`${k.rows.length} màu · ΔE ${k.dE.toFixed(1)}`, 48, 370);
+  g.fillStyle = '#ff5a6e'; g.font = `700 26px ${F}`; g.textAlign = 'right'; g.fillText(verdict(k.dE), W - 48, 368); g.textAlign = 'left';
+  const tot = k.rows.reduce((s, r) => s + r.part, 0); let x = 48;
+  for (const r of k.rows) { const w = (W - 96) * r.part / tot; g.fillStyle = r.hex; g.fillRect(x, 395, w, 26); x += w; }
+  g.fillStyle = '#a3a19b'; g.font = `500 24px ${F}`; g.fillText('Sơn', 48, 470);
+  const cols = [[760, 'Phần'], [880, 'Giọt'], [1032, 'ml']];
+  g.textAlign = 'right'; cols.forEach(([cx, l]) => g.fillText(l, cx, 470)); g.textAlign = 'left';
+  k.rows.forEach((r, i) => {
+    const y = 500 + i * rowH;
+    g.fillStyle = '#32323a'; g.fillRect(48, y - 8, W - 96, 2);
+    g.fillStyle = r.hex; g.fillRect(48, y + 10, 36, 36);
+    g.fillStyle = '#ecebe6'; g.font = `500 30px ${F}`; g.fillText(r.name.slice(0, 34), 100, y + 40);
+    g.textAlign = 'right'; [r.part, r.drop, r.ml].forEach((v, j) => g.fillText(String(v), cols[j][0], y + 40)); g.textAlign = 'left';
+  });
+  return cv;
+}
+let dl = null; window.claude?.use?.('downloads').then(x => { dl = x; }).catch(() => {});
+async function saveCardImage(k, btn) {
+  const blob = await new Promise(r => drawCard(k).toBlob(r, 'image/png'));
+  const name = `${k.t.c.replace(/[^\w#-]+/g, '_')}_mix.png`;
+  const say = m => { if (btn) { const o = btn.textContent; btn.textContent = m; setTimeout(() => (btn.textContent = o), 2000); } };
+  if (dl) { try { await dl.save({ filename: name, data: blob }); say('Đã lưu ảnh'); } catch (e) { say(e && e.code === 'declined' ? 'Đã huỷ' : 'Không lưu được'); } return; }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); say('Đã lưu ảnh'); } catch (e) { say('Không lưu được'); }
+}
+function renderCards() {
+  const cs = state.cards || [];
+  $('cards').innerHTML = cs.length ? cs.map(k => `<figure class="kcard" data-k="${esc(k.id)}"><img alt="Thẻ pha ${esc(k.t.c)}" src="${drawCard(k).toDataURL('image/png')}"><figcaption><b>${esc(k.t.c)}</b> ${esc(k.t.en)} · ΔE ${k.dE.toFixed(1)}<span class="tag"> · ${esc(k.at)}</span></figcaption><div class="row"><button data-kact="dl">Tải ảnh</button><button data-kact="use">Pha lại</button><button data-kact="del">Xoá</button></div></figure>`).join('') : '<p class="tag">Chưa có thẻ nào. Bấm "Lưu thẻ ảnh" ở một công thức để lưu.</p>';
+}
+$('cards').addEventListener('click', e => {
+  const b = e.target.closest('[data-kact]'); if (!b) return;
+  const id = b.closest('[data-k]').dataset.k, k = (state.cards || []).find(x => x.id === id); if (!k) return;
+  if (b.dataset.kact === 'dl') saveCardImage(k, b);
+  if (b.dataset.kact === 'del') { state.cards = state.cards.filter(x => x.id !== id); save(); renderCards(); }
+  if (b.dataset.kact === 'use') { $('tIn').value = /^(Công thức|#)/.test(k.t.c) ? (k.t.c.startsWith('#') ? k.t.c : k.t.en) : k.t.c; applyTarget(); scrollTo({ top: 0 }); }
+});
+
 function start(d) {
   if (d && d.paints) state = { ...state, ...d };
   $('q').value = state.q; $('maxN').value = state.maxN; $('drops').value = state.drops; $('ml').value = state.ml;
   $('tIn').value = state.recipe || state.custom || state.target;
   loadG(state.recipe);
-  renderFilters(); renderCatalog(); renderPaints(); compute();
+  renderFilters(); renderCatalog(); renderPaints(); renderCards(); compute();
 }
 window.claude?.hot?.snapshot?.(() => state);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});

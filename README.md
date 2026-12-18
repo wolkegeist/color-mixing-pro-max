@@ -7,6 +7,7 @@ Static web tool (all owned paints pre-thinned 1:2, airbrush 0.3/0.5 at 20 PSI) (
 - Mixing: sRGB → 36-band reflectance (Burns LHTSS), single-constant Kubelka-Munk mixing weighted by volume × tinting strength, CIEDE2000 against the target. Searches every subset of 1..N owned paints, then rounds to whole parts.
 - Gunpla guide input: any number of `code %` rows (H, C, GX…). H codes convert to C via mech9's conversion table (`scripts/mech9_c_to_h.txt`), else nearest C by ΔE; H hexes from misturador-tintas.
 - Paint rack (Giá sơn): add paints from the Mr. Color + Aqueous H library, delete, edit hex; stored in the browser (localStorage).
+- Recipe cards: "Lưu thẻ ảnh" draws the recipe as a PNG (target, mix, ΔE, bar, parts/drops/ml), saves it (artifact `downloads` capability, else a normal download) and keeps it under "Thẻ đã lưu" in the browser.
 - Phase 2 (planned): tabs for acrylic / lacquer / enamel, Vallejo and Tamiya libraries.
 - CLI: `node cli.js C59 3 [paints.json]`.
 - Deploy: push the folder to GitHub and enable Pages; it runs as plain files.

@@ -73,6 +73,7 @@ th{font-weight:500;color:var(--mute);font-size:14px}
 .btl.off{opacity:.35}
 .rres{display:grid;gap:6px;margin-top:8px;max-height:260px;overflow:auto}
 .rres div{display:flex;gap:8px;align-items:center}.rres div span{flex:1}.rres button{min-height:40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}.kcard{margin:0}.kcard img{width:100%;border-radius:10px;display:block}.kcard figcaption{font-size:14px;margin:6px 0}.kcard .row button{min-height:40px}
 .jump{display:none}
 .paint>:nth-child(1){grid-area:c}.paint>:nth-child(2){grid-area:x}.paint>:nth-child(3){grid-area:b}.paint>:nth-child(4){grid-area:n}.paint>:nth-child(5){grid-area:k}.paint>:nth-child(6){grid-area:s;width:auto}.paint{grid-template-areas:"c x x b n n" "k k s s t d";grid-template-columns:44px repeat(4,minmax(0,1fr)) 44px}.paint>:nth-child(7){grid-area:t}.paint>:nth-child(8){grid-area:d}
 .st{display:flex;align-items:center;gap:8px;margin:0;color:var(--mute);font-size:14px}.st span{display:none;flex:none}
@@ -118,6 +119,8 @@ a{color:var(--acc)}
       </div>
       <div id="recipes" style="margin-top:8px"></div>
     </section>
+
+    <section class="card"><h2>Thẻ đã lưu</h2><div id="cards" class="cards"></div></section>
 
     <section class="two">
       <div class="card"><h2>Gợi ý lót</h2><div id="primer"></div></div>
