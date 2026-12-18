@@ -1,0 +1,18 @@
+C377|Aluminized Silver|metal
+C378|JASDF Landing Gear White|solid
+C379|JASDF Cockpit Dark Gull Gray|solid
+C394|Dark Gray FS36176|solid
+C395|Medium Gray FS36251|solid
+GX105|Clear Pink|clear
+GX108|Clear Violet|clear
+GX110|Clear Silver|clear
+GX111|Clear Gold|clear
+GX201|Metal Black|metal
+GX202|Metal Red|metal
+GX203|Metal Yellow|metal
+GX208|Rough Silver|metal
+GX215|Metal Bloody Red|metal
+GX217|Rough Gold|metal
+SM01|Super Chrome|metal
+SM03|Super Iron|metal
+SM08|Plate Silver Next|metal

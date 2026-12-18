@@ -1,9 +1,10 @@
-import json, re
+import json, re, os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 T=json.load(open('T.json'))
 import numpy as np
 Tm=np.array(T['T']); Tm=(Tm.T/Tm.sum(1)).T
-A=json.load(open('/tmp/dl/juhyxx_samec.json'))['colors']; A={x['code']:x['hex'] for x in A}
-B=json.load(open('/tmp/dl/davidbuzatto_misturador-tintas.json')); B={x['code']:x for x in B if x['line']=='Mr. Color'}
+A=json.load(open('juhyxx_samec.json'))['colors']; A={x['code']:x['hex'] for x in A}
+B=json.load(open('davidbuzatto_misturador-tintas.json')); B={x['code']:x for x in B if x['line']=='Mr. Color'}
 EST={'C102':'#5a7590','C133':'#7a5f3e','C134':'#5f6a3c','C152':'#a9cdb0','C153':'#e3aaa8','C154':'#aab9de','C155':'#f4f4f4','C157':'#141414','C160':'#69272f','C184':'#f4f4f4','C353':'#8f9479','C371':'#3a5a8e','C372':'#f2f2ec','C380':'#3a5a8e','C381':'#f3f3ee','C382':'#a3a5a2',
 'AVC01':'#2b2c2f','AVC02':'#b9bcc0','AVC03':'#69272f','AVC04':'#7290c4','AVC05':'#2b58a6','AVC06':'#8fb3c6','AVC07':'#a1262c','AVC08':'#8b1c1c','AVC09':'#6b1515',
 'CP01':'#f2dc90','CP02':'#bad88c','CP03':'#a9dcc2','CP04':'#5ec3b7','MT01':'#e4e4e4','MT02':'#c6c6c6','MT03':'#9f9f9f','MT04':'#777777',
@@ -27,6 +28,7 @@ def series(code):
         if 151<=n<=189: return 'Super/Pearl/Fluo/Clear (C151–189)'
         return 'Mr. Color cơ bản (C1–138)'
     return {'AVC':'40th Anniversary','CP':'Pastel (CS561)','MT':'Gray Tone (CS564)','CMC':'Modulation (CS581/582)','SC':'Set màu tàu (SC)','GX':'GX','CRE':'Revival','SM':'Super Metallic 2','UM':'Ultra Metallic','CV':'Velvet'}[m]
+PV={k:'#'+v for k,v in (t.split('=') for t in open('paintvault.txt').read().split())}
 out=[]
 for line in open('mech9.txt',encoding='utf8'):
     code,en,jp=line.rstrip('\n').split('|')
@@ -37,9 +39,21 @@ for line in open('mech9.txt',encoding='utf8'):
     if not h: h=EST[code]; src='est'
     out.append({'c':code,'en':en,'jp':'' if jp=='-' else jp,'h':h.lower(),'k':kind(code,en),'s':series(code),'src':src,'f':(B.get(code) or {}).get('finish','')})
 codes={o['c'] for o in out}
+for line in open('paintvault_new.txt'):
+    code,en,k=line.strip().split('|')
+    if code in codes: continue
+    out.append({'c':code,'en':en,'jp':'','h':PV[code],'k':k,'s':series(code),'src':'pv','f':''})
+codes={o['c'] for o in out}
 for code,x in B.items():
     if code in codes: continue
     out.append({'c':code,'en':x['name'].title(),'jp':'','h':x['hex'].lower(),'k':kind(code,x['name']),'s':series(code),'src':'buzatto','f':x['finish']})
+for o in out:
+    pv=PV.get(o['c'])
+    if pv and o['src']!='pv':
+        if pv.lower()!=o['h'].lower(): o['h2']=o['h']; o['src2']=o['src']
+        o['h']=pv; o['src']='pv'
 import collections
 print(len(out), collections.Counter(o['src'] for o in out), collections.Counter(o['k'] for o in out))
-json.dump({'colors':out,'T':np.round(Tm,6).tolist()},open('data.json','w'),ensure_ascii=False,separators=(',',':'))
+hdr='// Mr. Color catalog. Codes/names: mech9.com. Hex: paint-vault.com measured values first (src pv), else community datasets samec / misturador-tintas; h2 = the other source; src est = estimated.\n'
+body='window.MR_COLORS='+json.dumps(out,ensure_ascii=False,separators=(',',':')).replace('},{','},\n{')+';\n'
+open('../data.js','w',encoding='utf8').write(hdr+body+'window.SPEC_T='+json.dumps(np.round(Tm,6).tolist())+';\n')

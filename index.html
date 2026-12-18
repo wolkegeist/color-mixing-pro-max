@@ -58,17 +58,18 @@ th{font-weight:500;color:var(--mute);font-size:14px}
 .cat i{display:block;height:46px}
 .cat span{padding:6px 8px;font-size:13px;line-height:1.25}
 .cat button[aria-current=true]{outline:3px solid var(--acc);outline-offset:1px}
-.paint{display:grid;grid-template-columns:44px minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.9fr) 58px 44px 44px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.paint{display:grid;grid-template-areas:"c x x b n n" "k k s s t d";grid-template-columns:44px repeat(4,minmax(0,1fr)) 44px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .paint input,.paint select{padding:0 6px}
 .paint input[type=color]{width:44px;padding:2px}
 .paint button{padding:0;min-width:44px;font-size:18px}
 .paint.off input[type=text]{opacity:.45;text-decoration:line-through}
 .jump{display:none}
+.paint>:nth-child(1){grid-area:c}.paint>:nth-child(2){grid-area:x}.paint>:nth-child(3){grid-area:b}.paint>:nth-child(4){grid-area:n}.paint>:nth-child(5){grid-area:k}.paint>:nth-child(6){grid-area:s;width:auto}.paint{grid-template-areas:"c x x b n n" "k k s s t d";grid-template-columns:44px repeat(4,minmax(0,1fr)) 44px}.paint>:nth-child(7){grid-area:t}.paint>:nth-child(8){grid-area:d}
 .st{display:flex;align-items:center;gap:8px;margin:0;color:var(--mute);font-size:14px}.st span{display:none;flex:none}
-@media(max-width:520px){.st span{display:inline}}
+.st span{display:inline!important}
 @media(max-width:860px){.jump{display:inline-flex;align-items:center;min-height:44px}}
-@media(max-width:520px){.paint{grid-template-columns:44px minmax(0,1fr) minmax(0,1.4fr);grid-template-areas:"c b n" "s s t";}.paint>:nth-child(1){grid-area:c}.paint>:nth-child(2){grid-area:b}.paint>:nth-child(3){grid-area:n}.paint>:nth-child(4){grid-area:k}.paint>:nth-child(5){grid-area:s;width:auto}.paint{grid-template-areas:"c b b n n n" "k k s s t d";grid-template-columns:44px repeat(4,minmax(0,1fr)) 44px}.paint>:nth-child(6){grid-area:t}.paint>:nth-child(7){grid-area:d}.phead{display:none}.cat{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
-.phead{display:grid;grid-template-columns:44px minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.9fr) 58px 88px;gap:6px;font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:520px){.paint{grid-template-columns:44px minmax(0,1fr) minmax(0,1.4fr);grid-template-areas:"c b n" "s s t";}.cat{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+.phead{display:none;grid-template-columns:44px 84px minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.9fr) 58px 88px;gap:6px;font-size:13px;color:var(--mute);margin-top:8px}
 section{margin-top:20px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 ul{padding-left:20px;margin:6px 0}
@@ -117,8 +118,8 @@ a{color:var(--acc)}
     <section class="card" style="margin-top:0" id="catalog">
       <h2>Danh mục Mr. Color</h2>
       <div class="row">
-        <div style="flex:3 1 200px"><label for="q">Tìm theo mã hoặc tên</label><input id="q" type="search" placeholder="C13, gray, RLM, グレー…" autocomplete="off"></div>
-        <div style="flex:1 1 130px"><label for="custom">Hoặc màu tự chọn</label><div class="row" style="flex-wrap:nowrap"><input id="custom" type="color" value="#586569" aria-label="Chọn màu tự do"><button id="useCustom">Dùng</button></div></div>
+        <div style="flex:3 1 200px"><label for="q">Lọc danh mục</label><input id="q" type="search" placeholder="gray, RLM, FS, グレー…" autocomplete="off"></div>
+        <div style="flex:2 1 200px"><label for="tIn">Màu đích: mã hoặc hex</label><div class="row" style="flex-wrap:nowrap"><input id="tIn" type="text" placeholder="C13, GX5 hoặc #586569" autocomplete="off" spellcheck="false"><button id="tGo" class="pri">Pha</button></div><p class="tag" id="tMsg" style="margin:4px 0 0"></p></div>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Lọc theo dòng"></div>
       <div class="cat" id="cat"></div>
@@ -127,26 +128,14 @@ a{color:var(--acc)}
 
     <section class="card">
       <h2>Sơn cậu đang có</h2>
-      <p class="tag">Mã màu là ước lượng. Cậu nên phun một mẫu, chụp dưới ánh sáng trắng rồi chỉnh lại ô màu cho khớp. "Độ mạnh" tăng lên nếu màu đó lấn át khi pha (đen, xanh thường mạnh hơn trắng).</p>
-      <div class="phead"><span>Màu</span><span>Hãng</span><span>Tên</span><span>Loại</span><span>Độ mạnh</span><span>Dùng · Xoá</span></div>
+      <p class="tag">Gõ mã hex vào ô cạnh ô màu (vd #014DA1) để đổi màu của lọ. "Độ mạnh" tăng lên nếu màu đó lấn át khi pha (đen, xanh thường mạnh hơn trắng).</p>
+      <div class="phead"><span>Màu</span><span>Hex</span><span>Hãng</span><span>Tên</span><span>Loại</span><span>Độ mạnh</span><span>Dùng · Xoá</span></div>
       <div id="paints"></div>
       <div class="row" style="margin-top:12px">
         <button class="pri" id="add">Thêm sơn</button>
         <button id="reset">Khôi phục danh sách gốc</button>
       </div>
-      <p class="tag" style="margin-top:10px">Đã đo từ ảnh shop: Jumpwind White (JW001), Blue (JW005), Sunin7 Silver (SEM01), Bright Gold (SEM02 Shine Gold). Các lọ còn lại là ước lượng.</p>
-      <h3 style="font-size:16px;margin-top:18px">Lấy màu từ ảnh</h3>
-      <p class="tag">Chọn ảnh mẫu phun thử của cậu, hoặc ảnh chụp màn hình từ Taobao, AliExpress, rồi chạm vào chỗ có màu sơn.</p>
-      <div class="row">
-        <div><label for="pickFor">Gán cho lọ</label><select id="pickFor"></select></div>
-        <div><label for="pickFile">Ảnh</label><input id="pickFile" type="file" accept="image/*"></div>
-      </div>
-      <canvas id="pickCv" hidden style="width:100%;margin-top:10px;border-radius:10px;cursor:crosshair;touch-action:manipulation"></canvas>
-      <div class="row" style="align-items:center;margin-top:8px">
-        <i class="chip" id="pickSw" style="width:44px;height:44px;background:transparent"></i><b id="pickHex">Chưa chọn</b>
-        <button id="pickApply" class="pri" disabled>Gán màu này</button>
-      </div>
-      <p class="tag" id="pickMsg"></p>
+      <p class="tag" style="margin-top:10px">Nguồn mã màu: Sunin7 Red, Yellow, Magenta, Black theo màu Gaia tương đương trên paint-vault. White theo C1/GX1, Blue theo C5/GX5. Silver, Bright Gold theo ảnh SEM01, SEM02. Clear Green theo Gaia trên paint-vault. Còn lại là ước lượng. Cậu gõ hex thẳng vào ô cạnh ô màu để sửa.</p>
       <h3 style="font-size:16px;margin-top:16px">Lót (không dùng để pha)</h3>
       <ul><li>Sunin7 EX White primer</li><li>Sunin7 EX Black primer</li></ul>
     </section>
@@ -154,7 +143,7 @@ a{color:var(--acc)}
 </main>
 
 <footer class="wrap">
-  <p>Danh mục mã và tên: mech9.com (Mr. Color Paints Color Chart). Mã màu hiển thị: bộ dữ liệu cộng đồng samec và misturador-tintas trên GitHub, phần còn thiếu được ước lượng. Mô hình pha: phổ phản xạ 36 dải (Burns) và Kubelka-Munk, độ lệch đo bằng CIEDE2000. Màu trên màn hình chỉ là gần đúng; hãy phun thử trước khi pha mẻ lớn.</p>
+  <p>Danh mục mã và tên: mech9.com (Mr. Color Paints Color Chart). Mã màu hiển thị: ưu tiên số đo trên paint-vault.com (bảng Gaianotes ↔ Mr. Hobby), sau đó bộ dữ liệu cộng đồng samec và misturador-tintas; khi có hai nguồn, trang hiện cả hai và độ lệch giữa chúng. Phần còn thiếu được ước lượng. Mô hình pha: phổ phản xạ 36 dải (Burns) và Kubelka-Munk, độ lệch đo bằng CIEDE2000. Màu trên màn hình chỉ là gần đúng; hãy phun thử trước khi pha mẻ lớn.</p>
 </footer>
 
 <script src="data.js"></script>

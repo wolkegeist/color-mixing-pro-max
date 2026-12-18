@@ -5,13 +5,13 @@ const COLORS = window.MR_COLORS;
 const KEY = 'mcm.v1';
 
 const DEFAULT_PAINTS = [
-  { id: 's7-red', brand: 'Sunin7', name: 'Red', hex: '#c8102e', strength: 1, on: true },
-  { id: 's7-yellow', brand: 'Sunin7', name: 'Yellow', hex: '#f6d000', strength: 1, on: true },
-  { id: 's7-magenta', brand: 'Sunin7', name: 'Magenta', hex: '#c4177a', strength: 1, on: true },
-  { id: 's7-black', brand: 'Sunin7', name: 'Ultra Black', hex: '#111111', strength: 1, on: true },
-  { id: 'jw-white', brand: 'Jumpwind', name: 'White', hex: '#fdfdfd', strength: 1, on: true },
-  { id: 'jw-blue', brand: 'Jumpwind', name: 'Blue', hex: '#0152a6', strength: 1, on: true },
-  { id: 'jw-olive', brand: 'Jumpwind', name: 'Olive Green', hex: '#5d6532', strength: 1, on: true },
+  { id: 's7-red', brand: 'Sunin7', name: 'Red', hex: '#da0102', strength: 1, on: true, ref: '≈ Gaia Gloss Bright Red' },
+  { id: 's7-yellow', brand: 'Sunin7', name: 'Yellow', hex: '#f8c708', strength: 1, on: true, ref: '≈ Gaia Gloss Yellow' },
+  { id: 's7-magenta', brand: 'Sunin7', name: 'Magenta', hex: '#870026', strength: 1, on: true, ref: '≈ Gaia Gloss Magenta' },
+  { id: 's7-black', brand: 'Sunin7', name: 'Ultra Black', hex: '#090a0c', strength: 1, on: true, ref: '≈ Gaia Gloss Black' },
+  { id: 'jw-white', brand: 'Jumpwind', name: 'White', hex: '#fffffe', strength: 1, on: true, ref: '≈ Mr. Color C1 / GX1' },
+  { id: 'jw-blue', brand: 'Jumpwind', name: 'Blue', hex: '#014da1', strength: 1, on: true, ref: '≈ Mr. Color C5 / GX5' },
+  { id: 'jw-olive', brand: 'Jumpwind', name: 'Olive Green MC62', hex: '#5d6532', strength: 1, on: true, ref: 'phun trên nền xám' },
   { id: 's7-silver', brand: 'Sunin7', name: 'Silver', hex: '#dddedb', strength: 1, on: true, kind: 'metal' },
   { id: 's7-bgold', brand: 'Sunin7', name: 'Bright Gold', hex: '#e6d06a', strength: 1, on: true, kind: 'metal' },
   { id: 's7-pgreen', brand: 'Sunin7', name: 'Pearl Green', hex: '#8fbf9a', strength: 1, on: true, kind: 'pearl' },
@@ -19,14 +19,14 @@ const DEFAULT_PAINTS = [
   { id: 'mc-c8', brand: 'Mr. Color', name: 'C8 Silver', hex: '#c4c5c4', strength: 1, on: true, kind: 'metal' },
   { id: 'mc-c51', brand: 'Mr. Color', name: 'C51 Flesh', hex: '#d09c70', strength: 1, on: true, kind: 'solid' },
   { id: 'mc-lasc-palered', brand: 'Mr. Color Lascivus', name: 'Pale Red', hex: '#e7a3a1', strength: 1, on: true, kind: 'solid' },
-  { id: 'gaia-cgreen', brand: 'Gaia', name: 'Clear Green', hex: '#2f8a5a', strength: 1, on: true, kind: 'clear' },
+  { id: 'gaia-cgreen', brand: 'Gaia', name: 'Clear Green', hex: '#008d00', ref: 'paint-vault', strength: 1, on: true, kind: 'clear' },
 ];
 const PKIND = { solid: 'Đặc', metal: 'Kim loại', pearl: 'Ngọc trai', clear: 'Clear' };
 const kindOf = p => p.kind || 'solid';
 // Solid targets mix from solid paints only; effect targets (metal, pearl, clear, fluo) may use every paint.
 const usable = (p, t) => t.k === 'solid' || t.k === 'base' ? kindOf(p) === 'solid' : true;
 
-let state = { defaultsVer: 3, paints: DEFAULT_PAINTS.map(p => ({ ...p })), target: 'C13', custom: null, maxN: 3, drops: 40, ml: 10, q: '', series: 'all' };
+let state = { defaultsVer: 4, paints: DEFAULT_PAINTS.map(p => ({ ...p })), target: 'C13', custom: null, maxN: 3, drops: 40, ml: 10, q: '', series: 'all' };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.paints)) state = { ...state, ...s }; } catch (e) {}
 // Add default paints introduced after a visitor saved their list (by id, once).
 if ((state.defaultsVer || 1) < 2) {
@@ -40,12 +40,22 @@ if (state.defaultsVer < 3) {
   for (const p of state.paints) if (OLD[p.id] && p.hex.toLowerCase() === OLD[p.id]) p.hex = DEFAULT_PAINTS.find(d => d.id === p.id).hex;
   state.defaultsVer = 3;
 }
+// v4: Sunin7 via Gaia equivalents (paint-vault), white = C1, blue = C5; update only untouched paints.
+if (state.defaultsVer < 4) {
+  const OLD = { 's7-red': '#c8102e', 's7-yellow': '#f6d000', 's7-magenta': '#c4177a', 's7-black': '#111111', 'jw-white': '#fdfdfd', 'jw-blue': '#0152a6', 'gaia-cgreen': '#2f8a5a', 'jw-olive': '#5d6532' };
+  for (const p of state.paints) {
+    const d = DEFAULT_PAINTS.find(x => x.id === p.id);
+    if (!d || !OLD[p.id] || p.hex.toLowerCase() !== OLD[p.id]) continue;
+    p.hex = d.hex; p.ref = d.ref; if (p.id === 'jw-olive' && p.name === 'Olive Green') p.name = d.name;
+  }
+  state.defaultsVer = 4;
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
 const KIND = { metal: 'kim loại', pearl: 'ngọc trai', clear: 'trong suốt', fluo: 'huỳnh quang', base: 'phụ gia mờ' };
 
 function target() {
-  if (state.custom) return { c: 'Tự chọn', en: state.custom.toUpperCase(), jp: '', h: state.custom, k: 'solid', src: 'user' };
+  if (state.custom) return { c: state.custom.toUpperCase(), en: 'Màu cậu nhập', jp: '', h: state.custom, k: 'solid', src: 'user' };
   return COLORS.find(c => c.c === state.target) || COLORS[0];
 }
 const textOn = hex => (Mixer.hexToLab(hex)[0] > 60 ? '#141414' : '#ffffff');
@@ -68,6 +78,7 @@ function primerTips(t) {
   else if (L >= 70 || (C >= 45 && L >= 50)) tips.push(['EX White', 'Màu sáng hoặc tươi: lót trắng giữ đúng độ tươi và ít lớp phủ hơn.']);
   else if (L <= 35) tips.push(['EX Black', 'Màu tối: lót đen giúp màu lên nhanh và đều.']);
   else tips.push(['EX White', 'Lót trắng để màu lên đúng như bảng màu.']);
+  if (t.k === 'solid' && (/olive|khaki|drab|field|grass|earth|green|RLM|FS3|BS|IDF|4BO|Bronze/i.test(t.en) || /AFV/.test(t.s)) && C < 40 && L < 65) tips.unshift(['Nền xám', 'Màu quân sự, nhất là khi công thức có Olive Green MC62: phun trên nền xám (pha EX White + EX Black cho ra xám trung tính) để màu trầm và đúng chất quân sự nhất.']);
   if (t.k === 'solid') tips.push(['EX Black', 'Hiệu ứng chiều sâu (black basing, pre-shade): lót đen, phun màu mỏng từ giữa mảng ra, để đen lộ nhẹ ở mép và rãnh.']);
   if (t.k === 'solid' && L > 35) tips.push(['EX White + EX Black', 'Hiệu ứng zenithal: lót đen toàn bộ rồi phun trắng từ trên xuống, sau đó phủ màu mỏng để có sáng tối tự nhiên.']);
   return tips;
@@ -116,7 +127,8 @@ function compute() {
   const t = target();
   $('swT').style.background = t.h; $('swT').style.color = textOn(t.h);
   $('tCode').textContent = t.c + (t.src === 'est' ? ' ≈' : '');
-  $('tName').textContent = [t.en, t.jp].filter(Boolean).join(' · ');
+  const SRC = { pv: 'paint-vault', samec: 'samec', buzatto: 'misturador', alias: 'theo mã tương đương', est: 'ước lượng', user: 'cậu nhập' };
+  $('tName').textContent = [t.en, t.jp].filter(Boolean).join(' · ') + ` · ${t.h.toUpperCase()} (${SRC[t.src] || t.src})` + (t.h2 ? ` · ${SRC[t.src2]} ${t.h2.toUpperCase()}, lệch ΔE ${Mixer.dE00(Mixer.hexToLab(t.h), Mixer.hexToLab(t.h2)).toFixed(1)}` : '');
   const w = [];
   const hasFx = state.paints.some(p => p.on && kindOf(p) === t.k);
   if (KIND[t.k] && hasFx) w.push(`Màu đích là sơn ${KIND[t.k]}. Mỗi công thức luôn có ít nhất một lọ ${KIND[t.k]} của cậu làm nền. Độ lệch chỉ tính theo màu, không tính độ ánh.`);
@@ -160,6 +172,7 @@ function renderCatalog() {
 function renderPaints() {
   $('paints').innerHTML = state.paints.map((p, i) => `<div class="paint${p.on ? '' : ' off'}" data-i="${i}">
     <input type="color" value="${esc(p.hex)}" data-f="hex" aria-label="Màu của ${esc(pname(p))}">
+    <input type="text" value="${esc(p.hex.toUpperCase())}" data-f="hexText" aria-label="Mã hex của ${esc(pname(p))}" spellcheck="false" autocomplete="off" maxlength="7" title="${esc(p.ref || '')}">
     <input type="text" value="${esc(p.brand)}" data-f="brand" aria-label="Hãng">
     <input type="text" value="${esc(p.name)}" data-f="name" aria-label="Tên màu">
     <select data-f="kind" aria-label="Loại sơn">${Object.entries(PKIND).map(([k, v]) => `<option value="${k}"${kindOf(p) === k ? ' selected' : ''}>${v}</option>`).join('')}</select>
@@ -173,7 +186,9 @@ $('paints').addEventListener('change', e => {
   const row = e.target.closest('.paint'); if (!row) return;
   const p = state.paints[+row.dataset.i], f = e.target.dataset.f;
   if (!f) return;
+  if (f === 'hexText') { const h = normHex(e.target.value); if (!h) { e.target.value = p.hex.toUpperCase(); return; } p.hex = h; save(); renderPaints(); compute(); return; }
   p[f] = f === 'strength' ? Math.max(0.1, +e.target.value || 1) : e.target.value;
+  if (f === 'hex') { save(); renderPaints(); compute(); return; }
   save(); renderCatalog(); compute();
 });
 $('paints').addEventListener('click', e => {
@@ -202,44 +217,26 @@ $('filters').addEventListener('click', e => {
   state.series = b.dataset.s; save(); renderFilters(); renderCatalog();
 });
 $('q').addEventListener('input', e => { state.q = e.target.value; renderCatalog(); });
-$('useCustom').addEventListener('click', () => { state.custom = $('custom').value; save(); renderCatalog(); compute(); });
+const normHex = v => { v = v.trim().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v.slice(1).split('').map(c => c + c).join(''); return /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : null; };
+function applyTarget() {
+  const raw = $('tIn').value.trim(); if (!raw) return;
+  const code = raw.toUpperCase().replace(/[\s-]/g, '');
+  const hit = COLORS.find(c => c.c.toUpperCase() === code) || COLORS.find(c => c.c.toUpperCase() === 'C' + code);
+  if (hit) { state.target = hit.c; state.custom = null; $('tMsg').textContent = ''; }
+  else { const h = normHex(raw); if (!h) { $('tMsg').textContent = 'Không nhận ra. Nhập mã như C13, GX5, SM201 hoặc hex như #586569.'; return; } state.custom = h; $('tMsg').textContent = ''; }
+  save(); renderCatalog(); compute();
+}
+$('tGo').addEventListener('click', applyTarget);
+$('tIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyTarget(); } });
 for (const id of ['maxN', 'drops', 'ml']) $(id).addEventListener('change', e => {
   const v = +e.target.value; if (!(v > 0)) return;
   state[id] = v; save(); compute();
 });
 
-// Pick a paint's colour from a photo or screenshot: tap a point, 9x9 average.
-{
-  const cv = $('pickCv'), g = cv.getContext('2d', { willReadFrequently: true });
-  let picked = null;
-  const fillSel = () => { $('pickFor').innerHTML = state.paints.map((p, i) => `<option value="${i}">${esc(pname(p))}</option>`).join(''); };
-  $('pickFor').addEventListener('focus', fillSel); fillSel();
-  $('pickFile').addEventListener('change', async e => {
-    const f = e.target.files[0]; if (!f) return;
-    const img = await createImageBitmap(f);
-    const s = Math.min(1, 1200 / Math.max(img.width, img.height));
-    cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
-    g.drawImage(img, 0, 0, cv.width, cv.height); cv.hidden = false;
-    $('pickMsg').textContent = 'Chạm vào chỗ màu sơn đều nhất (tránh chỗ bóng loá và chỗ tối).';
-  });
-  cv.addEventListener('click', e => {
-    const r = cv.getBoundingClientRect(), x = Math.round((e.clientX - r.left) * cv.width / r.width), y = Math.round((e.clientY - r.top) * cv.height / r.height);
-    const d = g.getImageData(Math.max(0, x - 4), Math.max(0, y - 4), 9, 9).data;
-    let s = [0, 0, 0], n = 0;
-    for (let i = 0; i < d.length; i += 4) { s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; n++; }
-    picked = Mixer.rgbToHex(s.map(v => v / n / 255));
-    $('pickSw').style.background = picked; $('pickHex').textContent = picked.toUpperCase(); $('pickApply').disabled = false;
-  });
-  $('pickApply').addEventListener('click', () => {
-    if (!picked) return; const p = state.paints[+$('pickFor').value]; if (!p) return;
-    p.hex = picked; save(); renderPaints(); compute(); $('pickMsg').textContent = `Đã gán ${picked.toUpperCase()} cho ${pname(p)}.`;
-  });
-}
-
 function start(d) {
   if (d && d.paints) state = { ...state, ...d };
   $('q').value = state.q; $('maxN').value = state.maxN; $('drops').value = state.drops; $('ml').value = state.ml;
-  if (state.custom) $('custom').value = state.custom;
+  $('tIn').value = state.custom || state.target;
   renderFilters(); renderCatalog(); renderPaints(); compute();
 }
 window.claude?.hot?.snapshot?.(() => state);

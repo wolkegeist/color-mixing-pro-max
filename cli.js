@@ -5,12 +5,12 @@ globalThis.window = globalThis;
 require('./data.js');
 const M = require('./engine.js');
 const DEF = [
-  ['s7-red','Sunin7','Red','#c8102e'],['s7-yellow','Sunin7','Yellow','#f6d000'],['s7-magenta','Sunin7','Magenta','#c4177a'],
-  ['s7-black','Sunin7','Ultra Black','#111111'],['jw-white','Jumpwind','White','#fdfdfd'],['jw-blue','Jumpwind','Blue','#0152a6'],
-  ['jw-olive','Jumpwind','Olive Green','#5d6532'],
+  ['s7-red','Sunin7','Red','#da0102'],['s7-yellow','Sunin7','Yellow','#f8c708'],['s7-magenta','Sunin7','Magenta','#870026'],
+  ['s7-black','Sunin7','Ultra Black','#090a0c'],['jw-white','Jumpwind','White','#fffffe'],['jw-blue','Jumpwind','Blue','#014da1'],
+  ['jw-olive','Jumpwind','Olive Green MC62','#5d6532'],
   ['s7-silver','Sunin7','Silver','#dddedb','metal'],['s7-bgold','Sunin7','Bright Gold','#e6d06a','metal'],['s7-pgreen','Sunin7','Pearl Green','#8fbf9a','pearl'],
   ['jw-diron','Jumpwind','Dark Iron','#4a4a4c','metal'],['mc-c8','Mr. Color','C8 Silver','#c4c5c4','metal'],['mc-c51','Mr. Color','C51 Flesh','#d09c70'],
-  ['mc-lasc-palered','Mr. Color Lascivus','Pale Red','#e7a3a1'],['gaia-cgreen','Gaia','Clear Green','#2f8a5a','clear']
+  ['mc-lasc-palered','Mr. Color Lascivus','Pale Red','#e7a3a1'],['gaia-cgreen','Gaia','Clear Green','#008d00','clear']
   ].map(([id,brand,name,hex,kind='solid'])=>({id,brand,name,hex,kind,strength:1}));
 const [arg = 'C13', maxN = '3', file] = process.argv.slice(2);
 const paints = file ? JSON.parse(require('fs').readFileSync(file, 'utf8')) : DEF;
